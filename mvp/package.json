@@ -1,0 +1,14 @@
+{
+  "name": "skinspace-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SKINSPACE — multi-brand skincare store (ParagonCorp) dengan AI recommendation. MVP statis + endpoint /api/chat.",
+  "scripts": {
+    "export-catalog": "node scripts/export-catalog.mjs",
+    "serve": "npx --yes http-server . -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0"
+  }
+}

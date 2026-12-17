@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SKINSPACE — One-stop skincare ParagonCorp dengan AI</title>
+  <meta name="claude:search" content="Prototipe toko online skincare multi-brand SKINSPACE untuk produk Wardah, Emina, Kahf, LABORÉ, dan Crystallure. Pengunjung mengisi AI skin quiz untuk mendapat rutinitas sesuai jenis kulit dan budget, bertanya ke chatbot produk, membandingkan produk, checkout simulasi, dan melacak pesanan. Termasuk admin dashboard e-commerce dengan pesanan, stok, supplier, dan laporan penjualan.">
+  <meta name="description" content="SKINSPACE: belanja skincare Wardah, Emina, Kahf, LABORÉ, Crystallure dalam satu tempat dengan rekomendasi AI sesuai kulit dan budget.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="inner">
+      <a class="logo" href="#/"><span class="dot"></span>SKINSPACE</a>
+      <button class="btn ghost sm menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <nav class="nav" id="nav">
+        <a href="#/catalog" data-r="catalog">Katalog</a>
+        <a href="#/brands" data-r="brands">Brand</a>
+        <a href="#/quiz" data-r="quiz" class="ai">✨ AI Skin Quiz</a>
+        <a href="#/chat" data-r="chat" class="ai">💬 AI Assistant</a>
+        <a href="#/compare" data-r="compare">Bandingkan</a>
+        <a href="#/track" data-r="track">Lacak Pesanan</a>
+        <a href="#/admin" data-r="admin">Admin</a>
+      </nav>
+      <div class="icons">
+        <a class="icon-btn" href="#/profile" aria-label="Profil">👤</a>
+        <a class="icon-btn" href="#/cart" aria-label="Keranjang">🛍️ <span class="badge" id="cartCount">0</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="app" tabindex="-1"></main>
+
+  <footer>
+    <div class="inner">
+      <div><b>SKINSPACE</b> — multi-brand skincare store untuk produk brand di bawah ParagonCorp.</div>
+      <div>MVP / prototipe. Harga yang tampil adalah <b>harga referensi indikatif</b> dari listing retailer (snapshot Des 2026) dan wajib dikonfirmasi ke supplier sebelum operasional. Pembayaran pada MVP adalah simulasi.</div>
+      <div>Rekomendasi AI bersifat informasi umum, bukan diagnosis atau saran medis. Konsultasikan masalah kulit serius ke dokter kulit.</div>
+      <div>Nama brand adalah milik pemiliknya masing-masing. SKINSPACE bukan situs resmi ParagonCorp.</div>
+    </div>
+  </footer>
+  <div class="toast" id="toast"></div>
+
+  <script src="data/catalog.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
