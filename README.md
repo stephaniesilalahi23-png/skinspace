@@ -39,3 +39,10 @@ Chat LLM produksi: deploy `mvp/` ke Vercel, set `ANTHROPIC_API_KEY`, dan set `wi
 ## Konvensi data
 
 **[FAKTA]** bersumber & berlink · **[ASUMSI]** estimasi simulasi · **[REKOMENDASI]** keputusan + alasan. Harga produk = harga resmi brand bila tersedia (8 SKU Wardah, dicocokkan ke wardahbeauty.com pada 17 Des 2026) atau harga referensi indikatif dari listing retailer/marketplace; semuanya wajib dikonfirmasi ke supplier (harga beli). Situs resmi Emina dan ParagonCorp masih gagal diakses, jadi verifikasi brand lain ke kanal resmi adalah langkah berikutnya.
+
+## Website online (GitHub Pages)
+
+Setelah GitHub Pages diaktifkan (Settings → Pages → Deploy from a branch → `main` / `(root)`), website MVP tersedia di:
+https://stephaniesilalahi23-png.github.io/skinspace/
+
+Halaman depan repository otomatis mengarah ke folder `mvp/`. Dokumen bisnis tetap dibaca di folder `docs/`.
