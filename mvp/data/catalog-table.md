@@ -1,5 +1,5 @@
 
-### Facial Cleanser (11)
+### Facial Cleanser (13)
 
 | Produk | Brand | Fungsi utama | Kandungan utama (sumber) | Jenis kulit | Harga referensi | Status data | Sumber |
 |---|---|---|---|---|---|---|---|
@@ -10,15 +10,18 @@
 | Wardah Lightening Whip Facial Foam 100 ml | Wardah | Facial foam low pH untuk wajah cerah | Nano niacinamide, Low molecular hyaluronic acid ⚠️ | Normal, Kombinasi, Berminyak | Rp37.500 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/wardah-lightening-whip-facial-foam) |
 | Wardah Perfect Bright Tone Up Micellar Water 100 ml | Wardah | Micellar water untuk membersihkan makeup & kotoran (first cleanse) | perlu verifikasi | Normal, Kombinasi, Berminyak, Kering | Rp26.700–Rp31.500 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/perfect-bright-tone-up-micellar-water) |
 | Wardah Lightening Micellar Gentle Wash 50 ml | Wardah | Pembersih wajah non-soap formula yang menjaga hidrasi | perlu verifikasi | Normal, Kering, Kombinasi | Rp25.000 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/wardah-lightening-micellar-gentle-wash) |
+| Wardah Perfect Bright Creamy Foam Bright + Oil Control 50 ml | Wardah | Facial foam untuk wajah tampak cerah & membantu mengontrol minyak (klaim dari nama produk resmi) | perlu verifikasi | Berminyak, Kombinasi, Normal | Rp22.500 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/perfect-bright-creamy-foam-bright-oil-control) |
+| Wardah Perfect Bright Cooling Bright Jelly Facial Foam | Wardah | Facial foam bertekstur jelly dengan sensasi sejuk untuk wajah tampak cerah (klaim dari nama produk resmi) | perlu verifikasi | Berminyak, Kombinasi, Normal | perlu verifikasi | **verifikasi** | [link](https://www.wardahbeauty.com/id/product/skincare/perfect-bright-cooling-bright-jelly-facial-foam) |
 | Kahf Oil and Acne Care Face Wash 100 ml | Kahf | Face wash pria untuk kulit berminyak & berjerawat | Salicylic acid, Azeclair ⚠️ | Berminyak, Kombinasi | Rp42.500–Rp51.000 | harga indikatif | [link](https://www.watsons.co.id/en/kahf-oil-and-acne-care-face-wash-100-ml/p/BP_18031) |
 | Kahf Oil and Acne Care Face Wash 50 ml | Kahf | Ukuran travel face wash pria untuk kulit berminyak & berjerawat | Salicylic acid, Azeclair ⚠️ | Berminyak, Kombinasi | Rp29.000 | harga indikatif | [link](https://www.watsons.co.id/id/kahf-oil-and-acne-care-face-wash-50ml/p/BP_37953) |
 | Kahf Triple Action Oil and Comedo Defense Face Wash 100 ml | Kahf | Face wash pria untuk minyak berlebih & komedo | perlu verifikasi | Berminyak, Kombinasi | perlu verifikasi | **verifikasi** | [link](https://www.watsons.co.id/en/face-wash-triple-action-100ml/p/BP_27218) |
 | LABORÉ GentleBiome Mild Cleanser 100 ml | LABORÉ | Pembersih lembut untuk kulit sensitif | AHA, Hyaluronic acid ⚠️ | Sensitif, Kering, Normal | Rp96.000 | harga indikatif | [link](https://www.halodoc.com/obat-dan-vitamin/labore-sensitive-skin-care-gentlebiome-mild-cleanser-100-ml) |
 
-### Toner (4)
+### Toner (5)
 
 | Produk | Brand | Fungsi utama | Kandungan utama (sumber) | Jenis kulit | Harga referensi | Status data | Sumber |
 |---|---|---|---|---|---|---|---|
+| Wardah Renew You Toner Essence 50 ml | Wardah | Toner essence dari rangkaian anti-aging Wardah Renew You | perlu verifikasi | Normal, Kering, Kombinasi | Rp99.000 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/renew-you-tonner-essence) |
 | Emina Skin Buddy Face Toner 50 ml | Emina | Toner menenangkan & melembapkan untuk pemula | Calendula extract, Hyaluronic acid | Normal, Kering, Kombinasi, Sensitif | Rp20.000 | harga indikatif | [link](https://watsons.co.id/en/skin-buddy-face-toner-50ml/p/BP_27531) |
 | Emina Bright Stuff Face Toner 50 ml | Emina | Toner pencerah untuk kulit kusam | perlu verifikasi | Normal, Kombinasi, Berminyak | Rp17.900–Rp34.200 | harga indikatif | [link](https://www.halodoc.com/obat-dan-vitamin/emina-bright-stuff-face-wash-50-ml) |
 | Emina Ms. Pimple Toner 50 ml | Emina | Toner untuk kulit berjerawat | perlu verifikasi | Berminyak, Kombinasi | perlu verifikasi | **verifikasi** | [link](https://watsons.co.id/en/ms-pimple-toner-50ml/p/BP_27532) |
@@ -44,10 +47,11 @@
 | Crystallure Supreme Revitalizing Oil Serum 30 ml | Crystallure | Oil serum premium untuk revitalisasi kulit | perlu verifikasi | Kering, Normal | Rp198.075–Rp208.500 | harga indikatif | [link](https://www.watsons.co.id/en/crystallure-supreme-revitalizing-oil-serum-30ml/p/BP_45564) |
 | Crystallure Supreme Activating Booster Essence 30 ml | Crystallure | Booster essence premium | perlu verifikasi | Normal, Kering, Kombinasi | perlu verifikasi | **verifikasi** | [link](https://www.watsons.co.id/en/crystallure-supreme-activating-booster-essence-30ml/p/BP_45563) |
 
-### Moisturizer (7)
+### Moisturizer (8)
 
 | Produk | Brand | Fungsi utama | Kandungan utama (sumber) | Jenis kulit | Harga referensi | Status data | Sumber |
 |---|---|---|---|---|---|---|---|
+| Wardah Renew You Ceramide Matrixyl 3000 Lift & Firm Day Moisturizer SPF 35 PA+++ | Wardah | Pelembap siang anti-aging dengan SPF 35 PA+++ (klaim dari nama produk resmi) | Ceramide, Matrixyl 3000 ⚠️ | Normal, Kering, Kombinasi | Rp119.000 | harga resmi brand | [link](https://www.wardahbeauty.com/id/product/skincare/renew-you-ceramide-matrixyl-3000-lift-firm-day-moisturizer) |
 | Emina Ms. Pimple Acne Solution Moisturizing Gel 20 ml | Emina | Pelembap gel ringan untuk kulit berjerawat | perlu verifikasi | Berminyak, Kombinasi | Rp25.800–Rp35.100 | harga indikatif | [link](https://www.halodoc.com/obat-dan-vitamin/emina-ms-pimple-acne-solution-moisturizing-gel-20-ml) |
 | Emina Bright Stuff Ultra Light Moisturizing Cream 20 ml | Emina | Pelembap ringan pencerah | perlu verifikasi | Normal, Kombinasi, Berminyak | perlu verifikasi | **verifikasi** | [link](https://www.watsons.co.id/en/emina-bright-stuff-ultra-light-moisturizing-cream-20-ml/p/BP_50022) |
 | Emina Glo Rad+ 9-Hyalucica Glow Moisture Gel 50 ml | Emina | Moisture gel untuk hidrasi & glow | Hyaluronic acid (multi), Centella (cica) ⚠️ | Normal, Kombinasi, Kering, Berminyak | Rp99.000 | harga indikatif | [link](https://www.watsons.co.id/en/emina-glo-rad-9-hyalucica-glow-moisture-gel-50ml/p/BP_43565) |

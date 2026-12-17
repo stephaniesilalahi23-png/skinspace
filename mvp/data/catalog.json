@@ -109,6 +109,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Bright%20Stuff%20Face%20Wash%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 25500,
       "fulfillment": "stock"
@@ -147,6 +153,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Ms.%20Pimple%20Acne%20Solution%20Face%20Wash%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 17300,
       "fulfillment": "stock"
@@ -182,6 +194,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Amino%20PHA%20Brightening%20Low%20pH%20Cleanser%2070%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -218,6 +236,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Oat%20Madecica%20Acne%20Calm%20Low%20pH%20Cleanser%2070%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -257,6 +281,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/wardah-lightening-whip-facial-foam",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Lightening%20Whip%20Facial%20Foam%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 28100,
       "fulfillment": "stock"
@@ -292,6 +322,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/perfect-bright-tone-up-micellar-water",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Perfect%20Bright%20Tone%20Up%20Micellar%20Water%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 23600,
       "fulfillment": "stock"
@@ -328,9 +364,95 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/wardah-lightening-micellar-gentle-wash",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Lightening%20Micellar%20Gentle%20Wash%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 18800,
       "fulfillment": "stock"
+    },
+    {
+      "id": "wrd-pb-foam-oc",
+      "brand": "wardah",
+      "name": "Wardah Perfect Bright Creamy Foam Bright + Oil Control 50 ml",
+      "category": "cleanser",
+      "step": "cleanse",
+      "fn": "Facial foam untuk wajah tampak cerah & membantu mengontrol minyak (klaim dari nama produk resmi)",
+      "keyIngredients": [],
+      "ingredientsVerified": false,
+      "skinTypes": [
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "concerns": [
+        "dull",
+        "oil_control"
+      ],
+      "price": 22500,
+      "priceMin": 22500,
+      "priceMax": 22500,
+      "priceStatus": "indikatif",
+      "priceOfficial": true,
+      "priceSource": "Harga resmi wardahbeauty.com Rp22.500 (dicek 17 Des 2026)",
+      "sourceUrl": "https://www.wardahbeauty.com/id/product/skincare/perfect-bright-creamy-foam-bright-oil-control",
+      "tier": "affordable",
+      "gender": "unisex",
+      "time": [
+        "AM",
+        "PM"
+      ],
+      "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/perfect-bright-creamy-foam-bright-oil-control",
+      "bestSeller": true,
+      "bestSellerSource": "Label \"Best Seller\" di situs resmi wardahbeauty.com (dicek 17 Des 2026)",
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Perfect%20Bright%20Creamy%20Foam%20Bright%20%2B%20Oil%20Control%2050%20ml",
+      "buyStore": "Shopee",
+      "purchasable": true,
+      "costAssumption": 16900,
+      "fulfillment": "stock"
+    },
+    {
+      "id": "wrd-pb-jelly-foam",
+      "brand": "wardah",
+      "name": "Wardah Perfect Bright Cooling Bright Jelly Facial Foam",
+      "category": "cleanser",
+      "step": "cleanse",
+      "fn": "Facial foam bertekstur jelly dengan sensasi sejuk untuk wajah tampak cerah (klaim dari nama produk resmi)",
+      "keyIngredients": [],
+      "ingredientsVerified": false,
+      "skinTypes": [
+        "oily",
+        "combination",
+        "normal"
+      ],
+      "concerns": [
+        "dull"
+      ],
+      "price": null,
+      "priceStatus": "verifikasi",
+      "priceSource": "Harga belum tercantum di wardahbeauty.com (dicek 17 Des 2026)",
+      "sourceUrl": "https://www.wardahbeauty.com/id/product/skincare/perfect-bright-cooling-bright-jelly-facial-foam",
+      "tier": "affordable",
+      "gender": "unisex",
+      "time": [
+        "AM",
+        "PM"
+      ],
+      "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/perfect-bright-cooling-bright-jelly-facial-foam",
+      "bestSeller": true,
+      "bestSellerSource": "Label \"Best Seller\" di situs resmi wardahbeauty.com (dicek 17 Des 2026)",
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Perfect%20Bright%20Cooling%20Bright%20Jelly%20Facial%20Foam",
+      "buyStore": "Shopee",
+      "purchasable": false,
+      "costAssumption": null,
+      "fulfillment": "affiliate"
     },
     {
       "id": "khf-oac-fw100",
@@ -365,6 +487,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Oil%20and%20Acne%20Care%20Face%20Wash%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 31900,
       "fulfillment": "stock"
@@ -402,6 +530,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Oil%20and%20Acne%20Care%20Face%20Wash%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 21800,
       "fulfillment": "stock"
@@ -434,6 +568,12 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Triple%20Action%20Oil%20and%20Comedo%20Defense%20Face%20Wash%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -472,8 +612,56 @@
         "PM"
       ],
       "usage": "Basahi wajah, pijat lembut ±30–60 detik, bilas. Pagi & malam. Ikuti petunjuk di kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20GentleBiome%20Mild%20Cleanser%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 72000,
+      "fulfillment": "stock"
+    },
+    {
+      "id": "wrd-renew-toner",
+      "brand": "wardah",
+      "name": "Wardah Renew You Toner Essence 50 ml",
+      "category": "toner",
+      "step": "tone",
+      "fn": "Toner essence dari rangkaian anti-aging Wardah Renew You",
+      "keyIngredients": [],
+      "ingredientsVerified": false,
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "concerns": [
+        "aging",
+        "dehydrated"
+      ],
+      "price": 99000,
+      "priceMin": 99000,
+      "priceMax": 99000,
+      "priceStatus": "indikatif",
+      "priceOfficial": true,
+      "priceSource": "Harga resmi wardahbeauty.com Rp99.000 (dicek 17 Des 2026)",
+      "sourceUrl": "https://www.wardahbeauty.com/id/product/skincare/renew-you-tonner-essence",
+      "tier": "mid",
+      "gender": "unisex",
+      "time": [
+        "AM",
+        "PM"
+      ],
+      "usage": "Tuang ke telapak tangan/kapas, tepuk lembut ke wajah setelah membersihkan.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/renew-you-tonner-essence",
+      "bestSeller": true,
+      "bestSellerSource": "Label \"Best Seller\" di situs resmi wardahbeauty.com (dicek 17 Des 2026)",
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Renew%20You%20Toner%20Essence%2050%20ml",
+      "buyStore": "Shopee",
+      "purchasable": true,
+      "costAssumption": 74300,
       "fulfillment": "stock"
     },
     {
@@ -511,6 +699,12 @@
         "PM"
       ],
       "usage": "Tuang ke telapak tangan/kapas, tepuk lembut ke wajah setelah membersihkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Skin%20Buddy%20Face%20Toner%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 15000,
       "fulfillment": "stock"
@@ -545,6 +739,12 @@
         "PM"
       ],
       "usage": "Tuang ke telapak tangan/kapas, tepuk lembut ke wajah setelah membersihkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Bright%20Stuff%20Face%20Toner%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 25700,
       "fulfillment": "stock"
@@ -576,6 +776,12 @@
         "PM"
       ],
       "usage": "Tuang ke telapak tangan/kapas, tepuk lembut ke wajah setelah membersihkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Ms.%20Pimple%20Toner%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -608,6 +814,12 @@
         "PM"
       ],
       "usage": "Tuang ke telapak tangan/kapas, tepuk lembut ke wajah setelah membersihkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20GentleBiome%20Hydration%20Toner%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -649,6 +861,12 @@
         "PM"
       ],
       "usage": "Pakai malam hari, mulai 2–3x per minggu. Hindari bersamaan dengan retinol/eksfolian lain. Wajib sunscreen di pagi hari.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/crystal-secret-exfoliating-toner-with-natural-ahapha",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Crystal%20Secret%20Exfoliating%20Toner%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 62300,
       "fulfillment": "stock"
@@ -688,6 +906,12 @@
         "PM"
       ],
       "usage": "Pakai malam hari, mulai 2–3x per minggu. Hindari bersamaan dengan retinol/eksfolian lain. Wajib sunscreen di pagi hari.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%203%25%20AHA-PHA%20Phyto-Enzyme%20Exfoliating%20%26%20Clarifying%20Toner%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 75000,
       "fulfillment": "stock"
@@ -719,6 +943,12 @@
         "PM"
       ],
       "usage": "Pakai malam hari, mulai 2–3x per minggu. Hindari bersamaan dengan retinol/eksfolian lain. Wajib sunscreen di pagi hari.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Face%20Scrub%20Acne%20and%20Pore%20Cleanse%20100%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -760,6 +990,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/ightening-serum-ampoule",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Lightening%20Serum%20Ampoule%2030%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 59400,
       "fulfillment": "stock"
@@ -795,6 +1031,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/acnederm-acne-care-serum",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Acnederm%20Acne%20Care%20Serum%2015%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 56300,
       "fulfillment": "stock"
@@ -831,6 +1073,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/hydra-rose-14x-hyaluron-pentavitin-deep-barrier-repair-serum",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Hydra%20Rose%20Micro%20Gel%20Serum%2030%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 104300,
       "fulfillment": "stock"
@@ -866,6 +1114,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/renew-you-1-retinol-microcapsule-ceramide-cell-renewal-serum",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Renew%20You%201%25%20Retinol%20Microcapsule%20Ceramide%20Serum",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -897,6 +1151,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20GentleBiome%20Barrier%20Repair%20Serum%207%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -930,6 +1190,12 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Crystallure%20Supreme%20Revitalizing%20Oil%20Serum%2030%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 156400,
       "fulfillment": "stock"
@@ -963,9 +1229,58 @@
         "PM"
       ],
       "usage": "Teteskan 2–3 tetes setelah toner, ratakan sebelum pelembap. Lakukan patch test terlebih dahulu.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Crystallure%20Supreme%20Activating%20Booster%20Essence%2030%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
+    },
+    {
+      "id": "wrd-renew-daymoist",
+      "brand": "wardah",
+      "name": "Wardah Renew You Ceramide Matrixyl 3000 Lift & Firm Day Moisturizer SPF 35 PA+++",
+      "category": "moisturizer",
+      "step": "moisturize",
+      "fn": "Pelembap siang anti-aging dengan SPF 35 PA+++ (klaim dari nama produk resmi)",
+      "keyIngredients": [
+        "Ceramide",
+        "Matrixyl 3000"
+      ],
+      "ingredientsVerified": false,
+      "skinTypes": [
+        "normal",
+        "dry",
+        "combination"
+      ],
+      "concerns": [
+        "aging"
+      ],
+      "price": 119000,
+      "priceMin": 119000,
+      "priceMax": 119000,
+      "priceStatus": "indikatif",
+      "priceOfficial": true,
+      "priceSource": "Harga resmi wardahbeauty.com Rp119.000 (dicek 17 Des 2026) — ukuran tidak disebut di situs resmi",
+      "sourceUrl": "https://www.wardahbeauty.com/id/product/skincare/renew-you-ceramide-matrixyl-3000-lift-firm-day-moisturizer",
+      "tier": "mid",
+      "gender": "unisex",
+      "time": [
+        "AM"
+      ],
+      "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/renew-you-ceramide-matrixyl-3000-lift-firm-day-moisturizer",
+      "bestSeller": true,
+      "bestSellerSource": "Label \"Best Seller\" di situs resmi wardahbeauty.com (dicek 17 Des 2026)",
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Renew%20You%20Ceramide%20Matrixyl%203000%20Lift%20%26%20Firm%20Day%20Moisturizer%20SPF%2035%20PA%2B%2B%2B",
+      "buyStore": "Shopee",
+      "purchasable": true,
+      "costAssumption": 89300,
+      "fulfillment": "stock"
     },
     {
       "id": "emn-mp-gel20",
@@ -997,6 +1312,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Ms.%20Pimple%20Acne%20Solution%20Moisturizing%20Gel%2020%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 23600,
       "fulfillment": "stock"
@@ -1029,6 +1350,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Bright%20Stuff%20Ultra%20Light%20Moisturizing%20Cream%2020%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1068,6 +1395,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Glo%20Rad%2B%209-Hyalucica%20Glow%20Moisture%20Gel%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 74300,
       "fulfillment": "stock"
@@ -1101,6 +1434,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Water%20Barrier%20Balancing%20Gel%2030%20g",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1135,6 +1474,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20BiomeRepair%20Barrier%20Revive%20Cream%2010%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 52500,
       "fulfillment": "stock"
@@ -1170,6 +1515,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20GentleBiome%20Skin%20Nutrition%20Gel%2050%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 134300,
       "fulfillment": "stock"
@@ -1203,6 +1554,12 @@
         "PM"
       ],
       "usage": "Ratakan secukupnya ke wajah & leher setelah serum, pagi dan/atau malam.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Crystallure%20Supreme%20Advanced%20Hydra%20Gel%2050%20g",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1242,6 +1599,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/uv-shield-aqua-fresh-sunscreen-serum-spf-50-pa",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20UV%20Shield%20Aqua%20Fresh%20Essence%20SPF%2050%20PA%2B%2B%2B%2B%2030%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 46500,
       "fulfillment": "stock"
@@ -1276,6 +1639,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/wardah-uv-shield-active-protection-serum-spf-50-pa",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20UV%20Shield%20Active%20Protection%20Serum%20SPF%2050%20PA%2B%2B%2B%2B%2035%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 66800,
       "fulfillment": "stock"
@@ -1309,6 +1678,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/uv-shield-essential-gel-sunscreen-serum-spf-35-pa",
+      "bestSeller": true,
+      "bestSellerSource": "Label \"Best Seller\" di situs resmi wardahbeauty.com (dicek 17 Des 2026)",
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20UV%20Shield%20Essential%20Gel%20Sunscreen%20Serum%2040%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 32100,
       "fulfillment": "stock"
@@ -1343,6 +1718,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/wardah-uv-shield-light-matte-sun-stick-spf-50-pa",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20UV%20Shield%20Light%20Matte%20Sun%20Stick%20SPF%2050%20PA%2B%2B%2B%2B%2022%20g",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 74900,
       "fulfillment": "stock"
@@ -1375,6 +1756,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": "https://www.wardahbeauty.com/id/product/skincare/uv-shield-acne-calming-sunscreen-serum-spf50-pa",
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20UV%20Shield%20Acne%20Calming%20Sunscreen%20Serum%20SPF%2050%20PA%2B%2B%2B%2B%2040%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1409,6 +1796,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Sun%20Battle%20SPF%2030%20PA%2B%2B%2B%2060%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 27200,
       "fulfillment": "stock"
@@ -1442,6 +1835,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Acne%20Calming%20Sunscreen%20SPF%2050%2040%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 51400,
       "fulfillment": "stock"
@@ -1476,6 +1875,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Kahf%20Invisible%20Matte%20Sunscreen%20Stick%2022%20g",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 86300,
       "fulfillment": "stock"
@@ -1512,6 +1917,12 @@
         "AM"
       ],
       "usage": "Langkah terakhir pagi hari, ±2 ruas jari untuk wajah & leher. Ulangi setiap 2–3 jam bila beraktivitas di luar.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20BiomeProtect%20Physical%20Sunscreen%2010%20ml",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 59200,
       "fulfillment": "stock"
@@ -1547,6 +1958,12 @@
         "PM"
       ],
       "usage": "Oleskan ke bibir kapan saja dibutuhkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Lip%20Mask%20Vanilla%20Pretzel%209%20g",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 35600,
       "fulfillment": "stock"
@@ -1586,6 +2003,12 @@
         "PM"
       ],
       "usage": "Oleskan ke bibir kapan saja dibutuhkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Hyalupeptide%20Color%20Melt%20Balm%2002%20Peach%20Pop%201%2C8%20g",
+      "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 49500,
       "fulfillment": "stock"
@@ -1620,6 +2043,12 @@
         "AM"
       ],
       "usage": "Oleskan ke bibir kapan saja dibutuhkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Emina%20Plumpy%20Pop%20Lip%20Serum%20SPF%2050%20PA%2B%2B%2B%2B%2003%20Choco%20Float%207%20g",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1654,6 +2083,12 @@
         "PM"
       ],
       "usage": "Oleskan ke bibir kapan saja dibutuhkan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=Wardah%20Lip%20Rescue%20Jelly%20Balm%20Dusty%20Rose%207%20g",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"
@@ -1687,6 +2122,12 @@
         "PM"
       ],
       "usage": "Gunakan saat mandi / setelah mandi sesuai petunjuk kemasan.",
+      "officialUrl": null,
+      "bestSeller": false,
+      "bestSellerSource": null,
+      "buyIsAffiliate": false,
+      "buyUrl": "https://shopee.co.id/search?keyword=LABOR%C3%89%20GentleBiome%20Hydrating%20Face%20%26%20Body%20Cleanser%20250%20ml",
+      "buyStore": "Shopee",
       "purchasable": false,
       "costAssumption": null,
       "fulfillment": "affiliate"

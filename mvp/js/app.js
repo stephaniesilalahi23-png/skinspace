@@ -33,7 +33,12 @@
     const short = b.name.toUpperCase();
     return `<div class="p-thumb" style="background:linear-gradient(160deg, ${b.color}22, ${b.color}55)">
       <span class="cap"></span><div class="bottle" style="${big ? 'font-size:13px' : ''}">${esc(short)}<br><span style="font-weight:500;opacity:.7">${esc(catName(p.category))}</span></div>
-      <span class="tag">${p.purchasable ? (p.ingredientsVerified ? '<span class="pill ok">info terverifikasi</span>' : '') : '<span class="pill grey">harga diverifikasi</span>'}</span></div>`;
+      <span class="tag">${p.bestSeller ? '<span class="pill best">★ Best Seller</span>' : p.purchasable ? (p.ingredientsVerified ? '<span class="pill ok">info terverifikasi</span>' : '') : '<span class="pill grey">cek harga di toko</span>'}</span></div>`;
+  }
+
+  /** Tombol beli ke official store / link affiliate (pembelian sungguhan terjadi di sana). */
+  function buyBtn(p, size = '') {
+    return `<a class="btn ${size} primary" href="${esc(p.buyUrl)}" target="_blank" rel="noopener sponsored" data-buy="${p.id}">Beli di ${esc(p.buyStore)} ↗</a>`;
   }
 
   function productCard(p, extra = '') {
@@ -41,15 +46,17 @@
       <a href="#/product/${p.id}" style="text-decoration:none">${thumb(p)}</a>
       <div class="small muted">${esc(brandOf(p.brand).name)} · ${esc(catName(p.category))}</div>
       <a class="p-name" href="#/product/${p.id}" style="text-decoration:none">${esc(p.name)}</a>
-      <div>${p.purchasable ? `<span class="price">${fmt(p.price)}</span> <span class="price-note">harga ref.</span>` : '<span class="muted small">Harga sedang diverifikasi</span>'}</div>
+      <div>${p.purchasable ? `<span class="price">${fmt(p.price)}</span> <span class="price-note">harga ref.</span>` : '<span class="muted small">Cek harga di toko</span>'}</div>
       <div class="row">
-        ${p.purchasable ? `<button class="btn sm primary" data-add="${p.id}">+ Keranjang</button>` : `<a class="btn sm ghost" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Lihat sumber</a>`}
+        ${buyBtn(p, 'sm')}
         <button class="btn sm ghost" data-compare="${p.id}">${S.state.compare.includes(p.id) ? '✓ Dibandingkan' : '⇄ Bandingkan'}</button>
       </div>${extra}</div>`;
   }
 
   // Delegasi event global (add to cart, compare)
   document.addEventListener('click', e => {
+    const buy = e.target.closest('[data-buy]');
+    if (buy) S.trackClick(buy.dataset.buy);
     const add = e.target.closest('[data-add]');
     if (add) { const r = S.addToCart(add.dataset.add); toast(r === true ? 'Ditambahkan ke keranjang' : r === 'stock' ? 'Stok tidak mencukupi' : 'Produk belum bisa dibeli'); }
     const cmp = e.target.closest('[data-compare]');
@@ -61,15 +68,14 @@
   const pages = {};
 
   pages.home = () => {
-    const sold = {}; S.state.orders.forEach(o => o.status !== 'CANCELLED' && o.items.forEach(i => { sold[i.id] = (sold[i.id] || 0) + i.qty; }));
-    const best = S.products().filter(p => p.purchasable).sort((a, b) => (sold[b.id] || 0) - (sold[a.id] || 0)).slice(0, 4);
+    const best = S.products().filter(p => p.bestSeller);
     const active = D.brands.filter(b => b.status === 'aktif');
     return `
     <section class="hero">
       <div>
-        <span class="pill">Multi-brand ParagonCorp · AI-powered</span>
+        <span class="pill">AI-powered · beli langsung di official store</span>
         <h1>Skincare yang pas buat kulitmu &amp; budgetmu — dalam satu space.</h1>
-        <p class="lead">Wardah, Emina, Kahf, LABORÉ, dan Crystallure di satu tempat. Jawab 8 pertanyaan singkat, AI kami susun rutinitas lengkap dari produk terverifikasi sesuai anggaranmu.</p>
+        <p class="lead">Wardah, Emina, Kahf, LABORÉ, dan Crystallure di satu tempat. Jawab 8 pertanyaan singkat, AI kami susun rutinitas lengkap dari produk terverifikasi sesuai anggaranmu — lalu beli langsung di toko resmi.</p>
         <div class="row"><a class="btn primary" href="#/quiz">✨ Mulai AI Skin Quiz</a><a class="btn ghost" href="#/catalog">Jelajahi katalog</a></div>
         <div class="row" style="margin-top:22px;gap:28px">
           <div><div class="stat">${S.products().length}</div><div class="small muted">produk dikurasi</div></div>
@@ -83,13 +89,21 @@
       </div>
     </section>
 
+    <h2>Cara kerja</h2>
+    <div class="grid g3">
+      <div class="card"><h3>1 · Isi AI Skin Quiz</h3><p class="muted small">8 pertanyaan singkat soal jenis kulit, kebutuhan, dan budget.</p></div>
+      <div class="card"><h3>2 · Dapat rutinitas personal</h3><p class="muted small">AI memilih produk yang cocok dan tidak melewati budget, lengkap dengan alasannya.</p></div>
+      <div class="card"><h3>3 · Klik Beli</h3><p class="muted small">Kamu diarahkan ke toko resmi. Pembayaran, pengiriman, dan retur ditangani toko tersebut — produk dijamin asli.</p></div>
+    </div>
+
     <h2>Belanja per kategori</h2>
     <div class="chips">${D.categories.map(c => `<a class="chip" href="#/catalog?cat=${c.id}" style="text-decoration:none">${c.name}</a>`).join('')}</div>
 
     <h2>Brand di SKINSPACE</h2>
     <div class="grid g4">${active.map(b => `<a class="card" href="#/brand/${b.id}" style="text-decoration:none;border-top:4px solid ${b.color}"><h3>${esc(b.name)}</h3><div class="small muted">${esc(b.tagline)}</div></a>`).join('')}</div>
 
-    <h2>Paling laku minggu ini</h2>
+    <h2>★ Best Seller</h2>
+    <p class="small muted">Produk berlabel "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026).</p>
     <div class="grid g4">${best.map(p => productCard(p)).join('')}</div>
 
     <h2>Bundle hemat (diskon 10% otomatis)</h2>
@@ -181,10 +195,13 @@
       <div>
         <div class="small muted">${esc(brandOf(p.brand).name)} · ${esc(catName(p.category))}</div>
         <h1 style="font-size:30px">${esc(p.name)}</h1>
-        <div style="margin:10px 0">${p.purchasable ? `<span class="price" style="font-size:26px">${fmt(p.price)}</span><div class="price-note">${p.priceOfficial ? '<span class="pill ok">harga resmi brand</span> ' : 'Harga referensi indikatif · '}${esc(p.priceSource)}</div>` : '<span class="pill grey">Harga sedang diverifikasi — belum dapat dibeli</span>'}</div>
+        <div style="margin:10px 0">${p.purchasable ? `<span class="price" style="font-size:26px">${fmt(p.price)}</span><div class="price-note">${p.priceOfficial ? '<span class="pill ok">harga resmi brand</span> ' : 'Harga referensi indikatif · '}${esc(p.priceSource)}</div>` : '<span class="pill grey">Harga belum terverifikasi — cek harga terbaru di toko</span>'}</div>
+        ${p.bestSeller ? `<div class="notice info small">★ <b>Best Seller</b> — ${esc(p.bestSellerSource)}</div>` : ''}
         ${fit}
+        <div class="row" style="margin:14px 0 6px">${buyBtn(p)}${p.officialUrl ? `<a class="btn ghost" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">Halaman resmi Wardah ↗</a>` : ''}</div>
+        <div class="small muted">Pembelian terjadi di toko tujuan; pembayaran, pengiriman, dan retur ditangani toko tersebut.</div>
         <div class="row" style="margin:14px 0">
-          ${p.purchasable ? `<input type="number" id="qty" value="1" min="1" max="${stock}" style="width:80px"><button class="btn primary" id="addBtn" ${stock ? '' : 'disabled'}>+ Keranjang</button><span class="small ${stock <= S.CONFIG.lowStock ? 'muted' : 'muted'}">${stock ? (stock <= S.CONFIG.lowStock ? 'Sisa ' + stock + '!' : 'Stok tersedia') : 'Stok habis'}</span>` : ''}
+          ${p.purchasable ? `<input type="number" id="qty" value="1" min="1" max="${stock}" style="width:80px"><button class="btn primary" id="addBtn" ${stock ? '' : 'disabled'}>+ Keranjang (simulasi)</button><span class="small ${stock <= S.CONFIG.lowStock ? 'muted' : 'muted'}">${stock ? (stock <= S.CONFIG.lowStock ? 'Sisa ' + stock + '!' : 'Stok tersedia') : 'Stok habis'}</span>` : ''}
           <button class="btn ghost" data-compare="${p.id}">${S.state.compare.includes(p.id) ? '✓ Dibandingkan' : '⇄ Bandingkan'}</button>
           <a class="btn ghost" href="#/chat?q=${encodeURIComponent('Ceritakan ' + p.name)}">💬 Tanya AI</a>
         </div>
@@ -342,7 +359,7 @@
       ${row('Jenis kulit', p => p.skinTypes.map(s => D.labels.skinTypes[s]).join(', '))}${row('Kebutuhan', p => p.concerns.map(c => D.labels.concerns[c]).join(', '))}
       ${row('Pemakaian', p => p.time.join(' / '))}
       ${S.state.profile.skinProfile ? row('Cocok dgn profilmu', p => '<b>' + AI.scoreProduct(p, S.state.profile.skinProfile).score + '%</b>') : ''}
-      ${row('', p => p.purchasable ? `<button class="btn sm primary" data-add="${p.id}">+ Keranjang</button>` : '')}
+      ${row('', p => buyBtn(p, 'sm'))}
     </table></div>`;
   };
 
@@ -361,10 +378,10 @@
     const lines = S.cartLines();
     if (!lines.length) return `<h1>Keranjang</h1><div class="notice info">Keranjang masih kosong. <a href="#/quiz">Coba AI Skin Quiz</a> atau <a href="#/catalog">jelajahi katalog</a>.</div>`;
     const pr = S.pricing(lines.map(l => ({ id: l.id, price: l.p.price, qty: l.qty })), S.state.profile.zone, 'qris', '');
-    return `<h1>Keranjang</h1><div class="detail">
+    return `<h1>Keranjang</h1><div class="notice info small" style="margin-bottom:12px">Keranjang &amp; checkout di sini adalah <b>simulasi</b>. Untuk membeli sungguhan, klik <b>Beli</b> di tiap produk — pembayaran dan pengiriman dilakukan oleh toko resmi.</div><div class="detail">
       <div class="card"><table>${lines.map(l => `<tr><td><a href="#/product/${l.id}">${esc(l.p.name)}</a><div class="small muted">${fmt(l.p.price)} · stok ${S.stockOf(l.id)}</div></td>
         <td style="width:90px"><input type="number" min="1" max="${S.stockOf(l.id)}" value="${l.qty}" data-qty="${l.id}"></td>
-        <td style="text-align:right">${fmt(l.p.price * l.qty)}<br><button class="btn sm ghost" data-rm="${l.id}">Hapus</button></td></tr>`).join('')}</table></div>
+        <td style="text-align:right">${fmt(l.p.price * l.qty)}<br><a class="btn sm primary" href="${esc(l.p.buyUrl)}" target="_blank" rel="noopener sponsored" data-buy="${l.id}">Beli ↗</a> <button class="btn sm ghost" data-rm="${l.id}">Hapus</button></td></tr>`).join('')}</table></div>
       <div class="card" style="align-self:start"><h3>Ringkasan</h3>${summaryHtml(pr)}<a class="btn primary" href="#/checkout" style="width:100%;justify-content:center;margin-top:8px">Checkout</a></div></div>
       <h2>Lengkapi dengan bundle</h2><div class="grid g4">${D.bundles.map(bundleCard).join('')}</div>`;
   };

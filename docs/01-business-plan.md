@@ -11,10 +11,10 @@
 |---|---|
 | Positioning | *One-stop skincare shopping platform with AI-powered personalized recommendations* — khusus ekosistem ParagonCorp |
 | Target | Gen Z & young adults (±17–30 th), pemula maupun pengguna rutin, sensitif harga |
-| Brand fase 1 | Wardah, Emina, Kahf, LABORÉ, Crystallure (46 SKU, 30 siap jual; 8 harga Wardah sudah dicocokkan ke situs resmi) |
+| Brand fase 1 | Wardah, Emina, Kahf, LABORÉ, Crystallure (50 SKU, 33 siap jual; 11 harga Wardah sudah dicocokkan ke situs resmi) |
 | Brand fase 2 | Make Over & Instaperfect (makeup), Biodef (body care) setelah data produk terverifikasi |
 | Model pengadaan | **Bertahap**: (1) affiliate ke official store → (2) reseller stok terbatas dari jalur distribusi resmi → (3) kemitraan resmi/supplier-fulfilled |
-| Status produk | MVP website + AI berfungsi (folder `mvp/`), katalog 46 SKU dengan sumber, model keuangan 3 skenario |
+| Status produk | MVP website + AI berfungsi (folder `mvp/`), katalog 50 SKU dengan sumber, model keuangan 3 skenario |
 | Temuan kunci | Margin reseller diperkirakan tipis (asumsi 22–28%) → bisnis **harus lean**, AOV harus dinaikkan lewat rutinitas/bundle, dan pendapatan non-produk (affiliate, co-marketing) penting |
 
 ## 2. Mengapa ada peluang

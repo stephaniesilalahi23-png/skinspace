@@ -15,7 +15,9 @@
     paymentMethods: { qris: { label: 'QRIS', feePct: 0.007, feeFlat: 0 }, va: { label: 'Virtual Account', feePct: 0, feeFlat: 4000 }, ewallet: { label: 'E-wallet (GoPay/OVO/DANA)', feePct: 0.02, feeFlat: 0 } },
     statuses: ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'PACKED', 'SHIPPED', 'DELIVERED', 'COMPLETED'],
     statusLabel: { PENDING_PAYMENT: 'Menunggu pembayaran', PAID: 'Pembayaran terverifikasi', FORWARDED: 'Diteruskan ke supplier/gudang', PACKED: 'Dikemas', SHIPPED: 'Dikirim', DELIVERED: 'Diterima', COMPLETED: 'Selesai', CANCELLED: 'Dibatalkan', COMPLAINT: 'Komplain diproses' },
-    lowStock: 5
+    lowStock: 5,
+    // 'affiliate' = pembelian sungguhan terjadi di official store (tanpa stok); checkout SKINSPACE hanya simulasi
+    mode: 'affiliate'
   };
 
   // PRNG deterministik untuk data demo
@@ -84,9 +86,12 @@
   let state = storage.get(KEY);
   if (!state || !state.version) {
     const demo = seedDemo();
-    state = { version: 1, cart: [], compare: [], orders: demo.orders, stock: demo.stock, profile: { name: '', email: '', phone: '', address: '', city: '', zone: 'jabodetabek', skinProfile: null, points: 0 }, productOverrides: {}, suppliers: D.suppliers.slice() };
+    // Data demo TIDAK dimuat otomatis: dashboard mulai dari nol agar tidak terlihat seperti penjualan sungguhan.
+    state = { version: 2, cart: [], compare: [], orders: [], clicks: [], stock: demo.stock, profile: { name: '', email: '', phone: '', address: '', city: '', zone: 'jabodetabek', skinProfile: null, points: 0 }, productOverrides: {}, suppliers: D.suppliers.slice() };
     storage.set(KEY, state);
   }
+  if (state.version === 1) { state.orders = state.orders.filter(o => !o.demo); state.version = 2; storage.set(KEY, state); }
+  state.clicks = state.clicks || [];
   const save = () => { storage.set(KEY, state); window.dispatchEvent(new Event('skinspace:change')); };
 
   const Store = {
@@ -135,6 +140,11 @@
     },
     cancel(id, note) { const o = this.order(id); if (!o) return; if (o.status !== 'PENDING_PAYMENT' && o.status !== 'CANCELLED') o.items.forEach(it => { state.stock[it.id] = (state.stock[it.id] || 0) + it.qty; }); o.status = 'CANCELLED'; o.history.push({ status: 'CANCELLED', at: Date.now(), note }); save(); },
     complain(id, note) { const o = this.order(id); if (!o) return; o.status = 'COMPLAINT'; o.history.push({ status: 'COMPLAINT', at: Date.now(), note }); save(); },
+    /** Catat klik tombol Beli (mode affiliate). Data pesanan & komisi asli ada di dashboard program affiliate. */
+    trackClick(id) { state.clicks.push({ id, at: Date.now() }); if (state.clicks.length > 500) state.clicks.shift(); save(); },
+    hasDemo() { return state.orders.some(o => o.demo); },
+    loadDemo() { const d = seedDemo(); state.orders = state.orders.filter(o => !o.demo).concat(d.orders).sort((a, b) => b.createdAt - a.createdAt); save(); },
+    clearDemo() { state.orders = state.orders.filter(o => !o.demo); save(); },
     setProfile(patch) { Object.assign(state.profile, patch); save(); },
     reset() { try { localStorage.removeItem(KEY); } catch (e) { /* abaikan */ } mem[KEY] = null; location.reload(); }
   };

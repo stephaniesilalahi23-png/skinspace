@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>SKINSPACE — desain feed Instagram</title>
+<!-- Sumber desain. Render ulang ke PNG: node instagram/source/render.js (butuh Playwright). -->
+<style>
+  :root { --bg:#fbf8f5; --ink:#1d1a2b; --ink2:#5a5670; --brand:#5b4bdb; --brand2:#8f7cff; --soft:#efecff; --peach:#ffcdb8; --mint:#c9efe2; --gold:#fff1c2; --gold-ink:#8a5a00; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd; font-family: Inter, "DejaVu Sans", sans-serif; }
+  .post { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--bg); color: var(--ink); padding: 84px; margin: 0 0 40px; display: flex; flex-direction: column; }
+  .avatar { width: 1080px; height: 1080px; }
+  .top { display: flex; justify-content: space-between; align-items: center; font-weight: 700; letter-spacing: .12em; font-size: 26px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .dot { width: 40px; height: 40px; border-radius: 50%; background: conic-gradient(from 200deg, var(--brand), var(--brand2), var(--peach), var(--mint), var(--brand)); }
+  .tag { display: inline-block; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 26px; letter-spacing: .04em; }
+  .tag.best { background: var(--gold); color: var(--gold-ink); }
+  .tag.soft { background: var(--soft); color: var(--brand); }
+  h1 { font-family: "Inter Display", Inter, sans-serif; font-weight: 800; font-size: 92px; line-height: 1.02; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-family: "Inter Display", Inter, sans-serif; font-weight: 800; font-size: 64px; line-height: 1.06; letter-spacing: -0.015em; margin: 0; }
+  p { font-size: 34px; line-height: 1.4; color: var(--ink2); margin: 0; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 24px; color: var(--ink2); }
+  .cta { background: var(--ink); color: #fff; padding: 22px 34px; border-radius: 999px; font-weight: 700; font-size: 30px; }
+  .note { font-size: 22px; color: var(--ink2); }
+  .bottle { position: relative; width: 250px; height: 440px; border-radius: 46px 46px 38px 38px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 70px; color: #fff; font-weight: 800; text-align: center; font-size: 30px; line-height: 1.2; box-shadow: 0 30px 60px rgba(29,26,43,.18); }
+  .bottle::before { content: ""; position: absolute; top: -58px; left: 75px; width: 100px; height: 70px; border-radius: 18px 18px 6px 6px; background: var(--ink); }
+  .bottle small { display: block; font-weight: 600; font-size: 22px; opacity: .85; margin-top: 6px; }
+  .tube { width: 210px; height: 470px; border-radius: 26px 26px 90px 90px / 26px 26px 40px 40px; }
+  .tube::before { top: auto; bottom: -50px; left: 55px; height: 60px; border-radius: 6px 6px 18px 18px; }
+  .row { display: flex; gap: 28px; align-items: center; }
+  .list { display: grid; gap: 22px; margin-top: 46px; }
+  .item { background: #fff; border-radius: 34px; padding: 30px 34px; display: flex; gap: 28px; align-items: center; box-shadow: 0 10px 30px rgba(29,26,43,.06); }
+  .item .num { flex: 0 0 76px; height: 76px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; font-size: 36px; display: flex; align-items: center; justify-content: center; }
+  .item b { display: block; font-size: 34px; }
+  .item span { font-size: 27px; color: var(--ink2); }
+  .price { font-family: "Inter Display", Inter, sans-serif; font-weight: 800; font-size: 72px; color: var(--brand); }
+  .spec { display: grid; grid-template-columns: 210px 1fr; gap: 16px 20px; font-size: 30px; margin-top: 34px; }
+  .spec dt { color: var(--ink2); }
+  .spec dd { margin: 0; font-weight: 600; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(2px); opacity: .9; }
+</style>
+</head>
+<body>
+
+<!-- 0: Foto profil (dipotong lingkaran oleh Instagram, jadi isi diletakkan di tengah) -->
+<section class="post avatar" id="avatar" style="padding:0;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 25%, #8f7cff, #5b4bdb 60%, #3b2fa8)">
+  <div style="position:absolute;width:760px;height:260px;border:14px solid rgba(255,255,255,.55);border-radius:50%;transform:rotate(-18deg)"></div>
+  <div style="position:relative;font-family:'Inter Display',Inter;font-weight:900;font-size:520px;color:#fff;line-height:1;letter-spacing:-0.04em">S</div>
+  <div style="position:absolute;right:300px;top:290px;width:70px;height:70px;border-radius:50%;background:var(--peach)"></div>
+  <div style="position:absolute;left:300px;bottom:300px;width:44px;height:44px;border-radius:50%;background:var(--mint)"></div>
+</section>
+
+<!-- 1: Perkenalan -->
+<section class="post" id="post1" style="background:linear-gradient(160deg,#5b4bdb,#3b2fa8);color:#fff">
+  <div class="blob" style="width:520px;height:520px;background:#8f7cff;right:-160px;top:-120px"></div>
+  <div class="blob" style="width:300px;height:300px;background:var(--peach);left:-150px;bottom:150px;opacity:.45"></div>
+  <div class="top" style="position:relative"><div class="logo"><span class="dot"></span>SKINSPACE</div><span style="opacity:.8">HALO!</span></div>
+  <div style="position:relative;margin-top:150px">
+    <span class="tag" style="background:rgba(255,255,255,.16);color:#fff">Kenalan dulu, yuk</span>
+    <h1 style="margin-top:36px">Skincare yang pas buat kulit &amp; budget kamu.</h1>
+    <p style="color:rgba(255,255,255,.85);margin-top:36px;max-width:820px">Wardah, Emina, Kahf, LABORÉ, dan Crystallure — dipilihin AI sesuai jenis kulit dan budget, lalu kamu beli langsung di toko resmi.</p>
+  </div>
+  <div class="foot" style="position:relative;color:rgba(255,255,255,.75)">
+    <span class="cta" style="background:#fff;color:var(--brand)">AI Skin Quiz gratis · link di bio</span>
+    <span class="note" style="color:rgba(255,255,255,.7)">Toko independen<br>bukan akun resmi brand</span>
+  </div>
+</section>
+
+<!-- 2: Best Seller — UV Shield Essential Gel -->
+<section class="post" id="post2" style="background:linear-gradient(180deg,#fbf8f5 55%,#c9efe2)">
+  <div class="top"><div class="logo"><span class="dot"></span>SKINSPACE</div><span class="tag best">★ BEST SELLER</span></div>
+  <div class="row" style="margin-top:70px;align-items:flex-start;gap:60px">
+    <div style="flex:1">
+      <p style="font-weight:700;color:var(--brand)">Sunscreen harian</p>
+      <h2 style="margin-top:14px">Wardah UV Shield Essential Gel Sunscreen Serum</h2>
+      <dl class="spec">
+        <dt>Proteksi</dt><dd>SPF 35 PA+++</dd>
+        <dt>Tekstur</dt><dd>Gel serum</dd>
+        <dt>Cocok untuk</dt><dd>Berminyak, kombinasi, normal</dd>
+        <dt>Pakai</dt><dd>Pagi, langkah terakhir</dd>
+      </dl>
+    </div>
+    <div style="padding-top:90px"><div class="bottle tube" style="background:linear-gradient(170deg,#3fc1b6,#1aa39a)">WARDAH<small>UV Shield</small></div></div>
+  </div>
+  <div style="margin-top:60px"><span class="price">± Rp40–43 rb</span><span style="font-size:48px;color:var(--brand);font-weight:800">*</span></div>
+  <div class="foot">
+    <span class="note">Label Best Seller dari situs resmi wardahbeauty.com (Des 2026).<br>*Harga referensi marketplace, bisa berubah.</span>
+    <span class="cta">Beli · link di bio</span>
+  </div>
+</section>
+
+<!-- 3: Best Seller — Perfect Bright Creamy Foam -->
+<section class="post" id="post3" style="background:linear-gradient(180deg,#fbf8f5 55%,#ffe2d6)">
+  <div class="top"><div class="logo"><span class="dot"></span>SKINSPACE</div><span class="tag best">★ BEST SELLER</span></div>
+  <div class="row" style="margin-top:70px;align-items:flex-start;gap:60px">
+    <div style="flex:1">
+      <p style="font-weight:700;color:var(--brand)">Facial foam</p>
+      <h2 style="margin-top:14px">Wardah Perfect Bright Creamy Foam Bright + Oil Control</h2>
+      <dl class="spec">
+        <dt>Ukuran</dt><dd>50 ml</dd>
+        <dt>Untuk</dt><dd>Kulit berminyak &amp; kombinasi, wajah kusam</dd>
+        <dt>Pakai</dt><dd>Pagi &amp; malam</dd>
+      </dl>
+    </div>
+    <div style="padding-top:90px"><div class="bottle tube" style="background:linear-gradient(170deg,#ff9fbf,#e2558a)">WARDAH<small>Perfect Bright</small></div></div>
+  </div>
+  <div style="margin-top:60px"><span class="price">Rp22.500</span><span class="note" style="margin-left:14px">harga resmi di wardahbeauty.com</span></div>
+  <div class="foot">
+    <span class="note">Label Best Seller &amp; harga dari situs resmi wardahbeauty.com (dicek 17 Des 2026).</span>
+    <span class="cta">Beli · link di bio</span>
+  </div>
+</section>
+
+<!-- 4: Edukasi — rutinitas pagi -->
+<section class="post" id="post4">
+  <div class="top"><div class="logo"><span class="dot"></span>SKINSPACE</div><span class="tag soft">SKIN 101</span></div>
+  <h2 style="margin-top:70px">Rutinitas pagi 3 langkah buat pemula</h2>
+  <p style="margin-top:20px">Gak perlu 10 langkah. Mulai dari yang paling penting dulu.</p>
+  <div class="list">
+    <div class="item"><span class="num">1</span><div><b>Cleanser</b><span>Wardah Perfect Bright Creamy Foam · Rp22.500</span></div></div>
+    <div class="item"><span class="num">2</span><div><b>Moisturizer</b><span>Emina Ms. Pimple Moisturizing Gel · ±Rp31.500*</span></div></div>
+    <div class="item"><span class="num">3</span><div><b>Sunscreen</b><span>Wardah UV Shield Essential Gel · ±Rp42.800*</span></div></div>
+  </div>
+  <div style="margin-top:40px;font-size:34px;font-weight:700">Total ±Rp96.800 <span class="note" style="font-weight:400">untuk kulit berminyak/kombinasi</span></div>
+  <div class="foot">
+    <span class="note">Coba di area kecil dulu (patch test). *Harga referensi, bisa berubah.<br>Bukan saran medis.</span>
+    <span class="cta">Simpan postingan ini</span>
+  </div>
+</section>
+
+<!-- 5: AI Skin Quiz -->
+<section class="post" id="post5" style="background:linear-gradient(170deg,#efecff,#fbf8f5 60%)">
+  <div class="top"><div class="logo"><span class="dot"></span>SKINSPACE</div><span class="tag soft">AI SKIN QUIZ</span></div>
+  <h1 style="margin-top:80px;font-size:84px">Bingung pilih skincare?</h1>
+  <p style="margin-top:26px;max-width:860px">Jawab 8 pertanyaan singkat. AI kami susun rutinitas lengkap yang gak lewat budget — lengkap dengan alasannya.</p>
+  <div class="item" style="margin-top:60px;flex-direction:column;align-items:stretch;gap:18px;padding:40px">
+    <span style="font-size:26px;color:var(--ink2)">Contoh hasil quiz</span>
+    <b style="font-size:38px">Kulit kombinasi · jerawat &amp; kusam · budget Rp150 rb</b>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:27px;color:var(--ink2)">
+      <span>1 · Emina Bright Stuff Face Wash</span><span>2 · Emina Bright Stuff Toner</span>
+      <span>3 · Emina Ms. Pimple Gel</span><span>4 · Wardah UV Shield Essential Gel</span>
+    </div>
+    <div class="price" style="font-size:56px">4 produk · Rp142.500</div>
+  </div>
+  <div class="foot">
+    <span class="note">Rekomendasi berbasis aturan dari katalog SKINSPACE.<br>Bukan diagnosis medis.</span>
+    <span class="cta">Coba gratis · link di bio</span>
+  </div>
+</section>
+
+<!-- 6: Kenapa SKINSPACE -->
+<section class="post" id="post6" style="background:var(--ink);color:#fff">
+  <div class="blob" style="width:480px;height:480px;background:#5b4bdb;right:-150px;bottom:-120px;opacity:.6"></div>
+  <div class="top" style="position:relative"><div class="logo"><span class="dot"></span>SKINSPACE</div><span style="opacity:.7">KENAPA KAMI?</span></div>
+  <h2 style="margin-top:80px;position:relative">Belanja skincare tanpa takut salah pilih.</h2>
+  <div class="list" style="position:relative">
+    <div class="item" style="background:rgba(255,255,255,.08);box-shadow:none"><span class="num" style="background:var(--mint);color:var(--ink)">1</span><div><b>Produk asli</b><span style="color:rgba(255,255,255,.75)">Kamu beli langsung di toko resmi. Pembayaran &amp; pengiriman ditangani toko itu.</span></div></div>
+    <div class="item" style="background:rgba(255,255,255,.08);box-shadow:none"><span class="num" style="background:var(--peach);color:var(--ink)">2</span><div><b>Data jujur</b><span style="color:rgba(255,255,255,.75)">Harga &amp; label best seller dari sumber yang bisa dicek, bukan karangan.</span></div></div>
+    <div class="item" style="background:rgba(255,255,255,.08);box-shadow:none"><span class="num" style="background:var(--brand2)">3</span><div><b>Sesuai budget</b><span style="color:rgba(255,255,255,.75)">AI menyusun rutinitas tanpa melewati anggaranmu.</span></div></div>
+  </div>
+  <div class="foot" style="position:relative;color:rgba(255,255,255,.7)">
+    <span class="note" style="color:rgba(255,255,255,.6)">Toko independen, bukan akun resmi brand.<br>Masalah kulit serius? Konsultasi ke dokter kulit.</span>
+    <span class="cta" style="background:#fff;color:var(--ink)">Link di bio</span>
+  </div>
+</section>
+
+</body>
+</html>

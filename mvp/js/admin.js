@@ -29,7 +29,12 @@
       const days = [...Array(14)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 13 + i); return d; });
       const perDay = days.map(d => valid().filter(o => o.createdAt >= d.getTime() && o.createdAt < d.getTime() + 86400000).reduce((a, o) => a + o.subtotal - o.discount, 0));
       const mx = Math.max(...perDay, 1);
-      return `<div class="notice info small">Data berisi <b>pesanan demo</b> (ditandai "(demo)") untuk ilustrasi dashboard + pesanan nyata yang kamu buat di MVP. HPP memakai asumsi diskon distributor 25%.</div>
+      const clicks = S.state.clicks || []; const byId = {}; clicks.forEach(c => { byId[c.id] = (byId[c.id] || 0) + 1; });
+      const topClicks = Object.entries(byId).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      return `${S.hasDemo() ? `<div class="notice warn small">⚠️ Dashboard sedang menampilkan <b>data demo (simulasi)</b>, bukan penjualan sungguhan. <button class="btn sm ghost" id="clearDemo">Hapus data demo</button></div>` : `<div class="notice info small">Tidak ada data demo. Angka di bawah hanya dari aktivitas di browser ini. <button class="btn sm ghost" id="loadDemo">Muat data demo (simulasi)</button></div>`}
+      <div class="card" style="margin-top:14px"><div class="row between"><h3>Mode affiliate · klik tombol Beli</h3><span class="v" style="font-size:26px;font-weight:700">${clicks.length}</span></div>
+        <p class="small muted">Klik ke toko resmi yang tercatat di browser ini. Pesanan &amp; komisi sungguhan dipantau di dashboard program affiliate (mis. Shopee Affiliate).</p>
+        ${topClicks.length ? `<table>${topClicks.map(([id, n]) => `<tr class="small"><td>${esc((S.product(id) || { name: id }).name)}</td><td style="text-align:right"><b>${n}</b></td></tr>`).join('')}</table>` : '<p class="small muted">Belum ada klik.</p>'}</div>
       <div class="grid g4" style="margin-top:14px">
         <div class="card kpi"><span class="small muted">Penjualan bersih (30 hr)</span><span class="v">${fmt(m.revenue)}</span><span class="small">${m.n} pesanan · AOV ${fmt(m.aov)}</span></div>
         <div class="card kpi"><span class="small muted">Laba kotor (asumsi)</span><span class="v">${fmt(m.gross)}</span><span class="small">GPM ${m.revenue ? Math.round(m.gross / m.revenue * 100) : 0}%</span></div>
@@ -101,7 +106,7 @@
         <p class="small muted">Belum termasuk biaya tetap (marketing, tools, gaji) — lihat proyeksi keuangan.</p></div>
       <div class="grid g2" style="margin-top:14px"><div class="card"><h3>Penjualan per brand</h3>${bars(byBrand, k => brandOf(k).name)}</div><div class="card"><h3>Penjualan per kategori</h3>${bars(byCat, catName)}</div></div>
       <div class="card table-wrap" style="margin-top:14px"><h3>Analisis produk terlaris</h3><table><tr><th>#</th><th>Produk</th><th>Unit</th><th>Omzet</th><th>Kontribusi</th></tr>${bestSellers().map((b, i) => `<tr class="small"><td>${i + 1}</td><td>${esc(b.name)}</td><td>${b.qty}</td><td>${fmt(b.rev)}</td><td>${m.revenue ? (b.rev / m.revenue * 100).toFixed(1) : 0}%</td></tr>`).join('')}</table></div>
-      <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="resetDemo">Reset data demo</button></div>`;
+      <div class="row" style="margin-top:14px"><button class="btn ghost sm" id="resetDemo">Reset semua data (browser ini)</button></div>`;
     }
   };
 
@@ -130,6 +135,8 @@
       navigator.clipboard.writeText(csv).then(() => A.toast('CSV katalog disalin ke clipboard'), () => A.toast('Gagal menyalin, gunakan mvp/data/catalog.csv'));
     });
     const sf = $('#supForm'); if (sf) sf.addEventListener('submit', e => { e.preventDefault(); const o = Object.fromEntries(new FormData(sf).entries()); o.id = 'sup-' + Date.now(); S.state.suppliers.push(o); S.save(); rerender(); });
+    const ld = $('#loadDemo'); if (ld) ld.addEventListener('click', () => { S.loadDemo(); A.toast('Data demo dimuat (simulasi)'); rerender(); });
+    const cd = $('#clearDemo'); if (cd) cd.addEventListener('click', () => twoStep(cd, () => { S.clearDemo(); A.toast('Data demo dihapus'); rerender(); }));
     const rd = $('#resetDemo'); if (rd) rd.addEventListener('click', () => twoStep(rd, () => S.reset()));
   }
   window.Admin = { bind() { $$('.admin-nav button').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; rerender(); })); bindView(); } };

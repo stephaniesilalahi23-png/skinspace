@@ -67,6 +67,7 @@ h3 { font-size: 17px; margin: 0 0 8px; }
 .pill.grey { background: #f1eeea; color: var(--ink-2); }
 .pill.ok { background: var(--ok-soft); color: var(--ok); }
 .pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.best { background: #fff1c2; color: #8a5a00; }
 .pill.danger { background: #fde8ec; color: var(--danger); }
 .notice { background: var(--warn-soft); border: 1px solid #f6d8c2; color: #6d3a17; border-radius: 14px; padding: 12px 14px; font-size: 14px; }
 .notice.info { background: var(--brand-soft); border-color: #dcd6ff; color: #3b2fa3; }

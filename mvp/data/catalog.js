@@ -10,6 +10,8 @@
  *    priceStatus 'indikatif'  -> ada angka dari sumber, tetap perlu konfirmasi ke supplier.
  *    priceStatus 'verifikasi' -> belum ada angka yang dapat dipercaya; produk tampil tetapi TIDAK bisa dibeli.
  *    priceOfficial true       -> angka sudah dicocokkan ke harga di situs resmi brand (wardahbeauty.com, dicek 17 Des 2026).
+ *  - bestSeller = label "Best Seller" dari situs resmi brand (bukan klaim SKINSPACE).
+ *  - buyUrl = link beli di official store/marketplace (mode affiliate). Atur link affiliate di data/affiliate-links.js.
  *  - skinTypes / concerns = tag SKINSPACE yang diturunkan dari nama & klaim produk (bukan klaim medis).
  *  - Snapshot riset: Desember 2026.
  */
@@ -71,6 +73,14 @@ window.SKINSPACE_DATA = (function () {
       fn: 'Pembersih wajah non-soap formula yang menjaga hidrasi', keyIngredients: [], ingredientsVerified: false,
       skinTypes: ['normal', 'dry', 'combination'], concerns: ['dull', 'dehydrated'], price: 25000, priceMin: 25000, priceMax: 25000, priceStatus: 'indikatif', priceOfficial: true,
       priceSource: 'Harga resmi wardahbeauty.com Rp25.000 (dicek 17 Des 2026)', sourceUrl: 'https://www.wardahbeauty.com/id/product/skincare/wardah-lightening-micellar-gentle-wash', tier: 'affordable', gender: 'unisex', time: ['AM', 'PM'] },
+    { id: 'wrd-pb-foam-oc', brand: 'wardah', name: 'Wardah Perfect Bright Creamy Foam Bright + Oil Control 50 ml', category: 'cleanser', step: 'cleanse',
+      fn: 'Facial foam untuk wajah tampak cerah & membantu mengontrol minyak (klaim dari nama produk resmi)', keyIngredients: [], ingredientsVerified: false,
+      skinTypes: ['oily', 'combination', 'normal'], concerns: ['dull', 'oil_control'], price: 22500, priceMin: 22500, priceMax: 22500, priceStatus: 'indikatif', priceOfficial: true,
+      priceSource: 'Harga resmi wardahbeauty.com Rp22.500 (dicek 17 Des 2026)', sourceUrl: 'https://www.wardahbeauty.com/id/product/skincare/perfect-bright-creamy-foam-bright-oil-control', tier: 'affordable', gender: 'unisex', time: ['AM', 'PM'] },
+    { id: 'wrd-pb-jelly-foam', brand: 'wardah', name: 'Wardah Perfect Bright Cooling Bright Jelly Facial Foam', category: 'cleanser', step: 'cleanse',
+      fn: 'Facial foam bertekstur jelly dengan sensasi sejuk untuk wajah tampak cerah (klaim dari nama produk resmi)', keyIngredients: [], ingredientsVerified: false,
+      skinTypes: ['oily', 'combination', 'normal'], concerns: ['dull'], price: null, priceStatus: 'verifikasi',
+      priceSource: 'Harga belum tercantum di wardahbeauty.com (dicek 17 Des 2026)', sourceUrl: 'https://www.wardahbeauty.com/id/product/skincare/perfect-bright-cooling-bright-jelly-facial-foam', tier: 'affordable', gender: 'unisex', time: ['AM', 'PM'] },
     { id: 'khf-oac-fw100', brand: 'kahf', name: 'Kahf Oil and Acne Care Face Wash 100 ml', category: 'cleanser', step: 'cleanse',
       fn: 'Face wash pria untuk kulit berminyak & berjerawat', keyIngredients: ['Salicylic acid', 'Azeclair'], ingredientsVerified: false,
       skinTypes: ['oily', 'combination'], concerns: ['acne', 'oil_control'], price: 42500, priceMin: 42500, priceMax: 51000, priceStatus: 'indikatif',
@@ -89,6 +99,10 @@ window.SKINSPACE_DATA = (function () {
       priceSource: 'Halodoc Rp96.000 (beda tiap apotek); bahan dari Skinsort', sourceUrl: H + 'labore-sensitive-skin-care-gentlebiome-mild-cleanser-100-ml', tier: 'mid', gender: 'unisex', time: ['AM', 'PM'] },
 
     // ---------- TONER ----------
+    { id: 'wrd-renew-toner', brand: 'wardah', name: 'Wardah Renew You Toner Essence 50 ml', category: 'toner', step: 'tone',
+      fn: 'Toner essence dari rangkaian anti-aging Wardah Renew You', keyIngredients: [], ingredientsVerified: false,
+      skinTypes: ['normal', 'dry', 'combination'], concerns: ['aging', 'dehydrated'], price: 99000, priceMin: 99000, priceMax: 99000, priceStatus: 'indikatif', priceOfficial: true,
+      priceSource: 'Harga resmi wardahbeauty.com Rp99.000 (dicek 17 Des 2026)', sourceUrl: 'https://www.wardahbeauty.com/id/product/skincare/renew-you-tonner-essence', tier: 'mid', gender: 'unisex', time: ['AM', 'PM'] },
     { id: 'emn-skinbuddy50', brand: 'emina', name: 'Emina Skin Buddy Face Toner 50 ml', category: 'toner', step: 'tone',
       fn: 'Toner menenangkan & melembapkan untuk pemula', keyIngredients: ['Calendula extract', 'Hyaluronic acid'], ingredientsVerified: true,
       skinTypes: ['normal', 'dry', 'combination', 'sensitive'], concerns: ['dehydrated', 'barrier'], price: 20000, priceMin: 20000, priceMax: 20000, priceStatus: 'indikatif',
@@ -151,6 +165,10 @@ window.SKINSPACE_DATA = (function () {
       priceSource: '-', sourceUrl: W + 'crystallure-supreme-activating-booster-essence-30ml/p/BP_45563', tier: 'premium', gender: 'unisex', time: ['AM', 'PM'] },
 
     // ---------- MOISTURIZER ----------
+    { id: 'wrd-renew-daymoist', brand: 'wardah', name: 'Wardah Renew You Ceramide Matrixyl 3000 Lift & Firm Day Moisturizer SPF 35 PA+++', category: 'moisturizer', step: 'moisturize',
+      fn: 'Pelembap siang anti-aging dengan SPF 35 PA+++ (klaim dari nama produk resmi)', keyIngredients: ['Ceramide', 'Matrixyl 3000'], ingredientsVerified: false,
+      skinTypes: ['normal', 'dry', 'combination'], concerns: ['aging'], price: 119000, priceMin: 119000, priceMax: 119000, priceStatus: 'indikatif', priceOfficial: true,
+      priceSource: 'Harga resmi wardahbeauty.com Rp119.000 (dicek 17 Des 2026) — ukuran tidak disebut di situs resmi', sourceUrl: 'https://www.wardahbeauty.com/id/product/skincare/renew-you-ceramide-matrixyl-3000-lift-firm-day-moisturizer', tier: 'mid', gender: 'unisex', time: ['AM'] },
     { id: 'emn-mp-gel20', brand: 'emina', name: 'Emina Ms. Pimple Acne Solution Moisturizing Gel 20 ml', category: 'moisturizer', step: 'moisturize',
       fn: 'Pelembap gel ringan untuk kulit berjerawat', keyIngredients: [], ingredientsVerified: false,
       skinTypes: ['oily', 'combination'], concerns: ['acne', 'oil_control'], price: 31500, priceMin: 25800, priceMax: 35100, priceStatus: 'indikatif',
@@ -243,8 +261,34 @@ window.SKINSPACE_DATA = (function () {
       priceSource: '-', sourceUrl: H + 'labore-dermalab-revolutionaire-hydrating-face-dan-body-cleanser-250-ml', tier: 'mid', gender: 'unisex', time: ['AM', 'PM'] }
   ];
 
+  // Halaman produk di situs resmi Wardah (dicek 17 Des 2026). Situs resmi brand lain belum dapat diakses.
+  const OFFICIAL_WARDAH = 'https://www.wardahbeauty.com/id/product/skincare/';
+  const officialPages = {
+    'wrd-lt-whip100': 'wardah-lightening-whip-facial-foam', 'wrd-pb-micellar100': 'perfect-bright-tone-up-micellar-water',
+    'wrd-micellar-gw': 'wardah-lightening-micellar-gentle-wash', 'wrd-pb-foam-oc': 'perfect-bright-creamy-foam-bright-oil-control',
+    'wrd-pb-jelly-foam': 'perfect-bright-cooling-bright-jelly-facial-foam', 'wrd-renew-toner': 'renew-you-tonner-essence',
+    'wrd-cs-exftoner': 'crystal-secret-exfoliating-toner-with-natural-ahapha', 'wrd-lt-ampoule30': 'ightening-serum-ampoule',
+    'wrd-acnederm-serum15': 'acnederm-acne-care-serum', 'wrd-hydrarose-serum30': 'hydra-rose-14x-hyaluron-pentavitin-deep-barrier-repair-serum',
+    'wrd-renew-retinol': 'renew-you-1-retinol-microcapsule-ceramide-cell-renewal-serum', 'wrd-renew-daymoist': 'renew-you-ceramide-matrixyl-3000-lift-firm-day-moisturizer',
+    'wrd-uv-aqua30': 'uv-shield-aqua-fresh-sunscreen-serum-spf-50-pa', 'wrd-uv-active35': 'wardah-uv-shield-active-protection-serum-spf-50-pa',
+    'wrd-uv-essential40': 'uv-shield-essential-gel-sunscreen-serum-spf-35-pa', 'wrd-uv-stick22': 'wardah-uv-shield-light-matte-sun-stick-spf-50-pa',
+    'wrd-uv-acnecalm40': 'uv-shield-acne-calming-sunscreen-serum-spf50-pa'
+  };
+  // Produk berlabel "Best Seller" di wardahbeauty.com (dicek 17 Des 2026). Hanya label yang sumbernya bisa dicek.
+  const bestSellers = ['wrd-pb-foam-oc', 'wrd-pb-jelly-foam', 'wrd-renew-toner', 'wrd-renew-daymoist', 'wrd-uv-essential40'];
+  const bestSellerSource = 'Label "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026)';
+  // Link beli (mode affiliate): link affiliate milikmu dari data/affiliate-links.js; kosong = pencarian Shopee.
+  const AFF = window.SKINSPACE_AFFILIATE || { storeName: 'Shopee', links: {} };
+
   products.forEach(p => {
     p.usage = usageGuide[p.step];
+    p.officialUrl = officialPages[p.id] ? OFFICIAL_WARDAH + officialPages[p.id] : null;
+    p.bestSeller = bestSellers.includes(p.id);
+    p.bestSellerSource = p.bestSeller ? bestSellerSource : null;
+    const aff = (AFF.links || {})[p.id];
+    p.buyIsAffiliate = !!aff;
+    p.buyUrl = aff || 'https://shopee.co.id/search?keyword=' + encodeURIComponent(p.name);
+    p.buyStore = aff ? (AFF.storeName || 'Shopee') : 'Shopee';
     p.purchasable = p.priceStatus === 'indikatif' && typeof p.price === 'number';
     // Harga beli (COGS) = ASUMSI simulasi: diskon distributor 25% dari harga referensi. WAJIB diganti dengan price list supplier.
     p.costAssumption = p.purchasable ? Math.round(p.price * 0.75 / 100) * 100 : null;
