@@ -21,7 +21,7 @@ window.SKINSPACE_SHOP = {
   mode: 'dropship',          // 'dropship' (default) atau 'affiliate' (tombol "Beli di Shopee")
   shopName: 'SKINSPACE',
   orderChannel: 'instagram', // 'instagram' (DM Instagram) atau 'whatsapp'
-  instagram: '',             // username Instagram toko tanpa @, contoh: 'skinspace.id'
+  instagram: 'steff_crryr',  // username Instagram toko tanpa @, contoh: 'skinspace.id'
   whatsapp: '',              // hanya dipakai bila orderChannel: 'whatsapp', contoh: '6281234567890'
   sourceStore: 'Shopee',     // tempat admin membeli barang (official store brand)
   markup: 0                  // tambahan harga per produk dalam Rupiah (0 = jual seharga official store)
