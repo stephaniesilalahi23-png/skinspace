@@ -97,6 +97,8 @@ th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: v
 .p-thumb .bottle { width: 34%; height: 58%; border-radius: 14px 14px 10px 10px; background: rgba(255, 255, 255, .85); box-shadow: inset 0 -10px 0 rgba(0, 0, 0, .04); display: grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-align: center; padding: 4px; }
 .p-thumb .cap { position: absolute; top: 15%; width: 18%; height: 9%; border-radius: 6px; background: rgba(29, 26, 43, .75); }
 .p-thumb .tag { position: absolute; left: 10px; top: 10px; }
+.p-thumb.has-img { background: #f4f1ee !important; }
+.p-thumb .p-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .p-name { font-weight: 600; font-size: 14px; line-height: 1.35; min-height: 38px; }
 .price { font-weight: 800; }
 .price-note { font-size: 11px; color: var(--ink-2); }

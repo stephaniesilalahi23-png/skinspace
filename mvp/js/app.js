@@ -31,8 +31,11 @@
   function thumb(p, big) {
     const b = brandOf(p.brand);
     const short = b.name.toUpperCase();
-    return `<div class="p-thumb" style="background:linear-gradient(160deg, ${b.color}22, ${b.color}55)">
-      <span class="cap"></span><div class="bottle" style="${big ? 'font-size:13px' : ''}">${esc(short)}<br><span style="font-weight:500;opacity:.7">${esc(catName(p.category))}</span></div>
+    const art = p.image
+      ? `<img class="p-img" src="${esc(p.image)}" alt="${esc(p.name)} (ilustrasi kemasan)" loading="lazy" width="800" height="800">`
+      : `<span class="cap"></span><div class="bottle" style="${big ? 'font-size:13px' : ''}">${esc(short)}<br><span style="font-weight:500;opacity:.7">${esc(catName(p.category))}</span></div>`;
+    return `<div class="p-thumb${p.image ? ' has-img' : ''}" style="background:linear-gradient(160deg, ${b.color}22, ${b.color}55)">
+      ${art}
       <span class="tag">${p.bestSeller ? '<span class="pill best">★ Best Seller</span>' : p.purchasable ? (p.ingredientsVerified ? '<span class="pill ok">info terverifikasi</span>' : '') : '<span class="pill grey">cek harga di toko</span>'}</span></div>`;
   }
 
@@ -146,7 +149,7 @@
     if (f.sort === 'high') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     if (f.sort === 'rel') list.sort((a, b) => (b.purchasable - a.purchasable));
     const sel = (name, opts, val, all) => `<div class="field"><label>${all}</label><select data-f="${name}"><option value="">Semua</option>${opts.map(([v, l]) => `<option value="${v}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
-    return `<h1>Katalog</h1><p class="muted">${list.length} produk · harga = referensi indikatif, dikonfirmasi saat checkout.</p>
+    return `<h1>Katalog</h1><p class="muted">${list.length} produk · harga = referensi; harga final mengikuti toko tujuan saat klik Beli.</p>
     <div class="layout-side">
       <aside class="card" style="align-self:start">
         <div class="field"><label>Cari</label><input type="search" data-f="q" value="${esc(f.q)}" placeholder="niacinamide, sunscreen…"></div>
@@ -213,6 +216,7 @@
           <dt>Waktu pakai</dt><dd>${p.time.map(t => t === 'AM' ? 'Pagi' : 'Malam').join(' & ')}</dd>
           <dt>Cara pakai (umum)</dt><dd>${esc(p.usage)}</dd>
           <dt>Sumber data</dt><dd><a href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Lihat listing sumber ↗</a></dd>
+          ${p.image ? '<dt>Gambar</dt><dd class="muted">Ilustrasi kemasan buatan SKINSPACE, bukan foto produk asli. Tampilan kemasan asli bisa berbeda.</dd>' : ''}
         </dl>
         <p class="small muted" style="margin-top:14px">Tag jenis kulit & kebutuhan disusun SKINSPACE berdasarkan nama/klaim produk, bukan klaim medis. Hentikan pemakaian bila terjadi iritasi.</p>
       </div>

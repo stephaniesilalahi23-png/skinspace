@@ -47,4 +47,4 @@ Chat LLM produksi: deploy `mvp/` ke Vercel, set `ANTHROPIC_API_KEY`, dan set `wi
 Setelah GitHub Pages diaktifkan (Settings → Pages → Deploy from a branch → `main` / `(root)`), website MVP tersedia di:
 https://stephaniesilalahi23-png.github.io/skinspace/
 
-Halaman depan repository otomatis mengarah ke folder `mvp/`. Website berjalan dalam **mode affiliate**: tombol "Beli" membuka toko resmi (atur link affiliate di `mvp/data/affiliate-links.js`), sedangkan keranjang & checkout di website hanya simulasi. Dokumen bisnis tetap dibaca di folder `docs/`.
+Halaman depan repository otomatis mengarah ke folder `mvp/`. Website berjalan dalam **mode affiliate**: tombol "Beli" membuka toko resmi (atur link affiliate di `mvp/data/affiliate-links.js`), sedangkan keranjang & checkout di website hanya simulasi. Etalase menampilkan **30 produk** yang sudah punya harga, masing-masing dengan gambar ilustrasi kemasan (buatan sendiri, bukan foto resmi brand; sumber di `mvp/img/source/`). 20 produk lain tetap ada di data dan bisa diaktifkan dari Admin → Produk. Dokumen bisnis tetap dibaca di folder `docs/`.

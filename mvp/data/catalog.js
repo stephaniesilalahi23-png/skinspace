@@ -11,6 +11,7 @@
  *    priceStatus 'verifikasi' -> belum ada angka yang dapat dipercaya; produk tampil tetapi TIDAK bisa dibeli.
  *    priceOfficial true       -> angka sudah dicocokkan ke harga di situs resmi brand (wardahbeauty.com, dicek 17 Des 2026).
  *  - bestSeller = label "Best Seller" dari situs resmi brand (bukan klaim SKINSPACE).
+ *  - image = ilustrasi kemasan (bukan foto resmi); active = tampil di etalase website (30 produk).
  *  - buyUrl = link beli di official store/marketplace (mode affiliate). Atur link affiliate di data/affiliate-links.js.
  *  - skinTypes / concerns = tag SKINSPACE yang diturunkan dari nama & klaim produk (bukan klaim medis).
  *  - Snapshot riset: Desember 2026.
@@ -280,8 +281,22 @@ window.SKINSPACE_DATA = (function () {
   // Link beli (mode affiliate): link affiliate milikmu dari data/affiliate-links.js; kosong = pencarian Shopee.
   const AFF = window.SKINSPACE_AFFILIATE || { storeName: 'Shopee', links: {} };
 
+  // Etalase website: 30 produk yang sudah punya harga, masing-masing dengan gambar ilustrasi kemasan
+  // (buatan SKINSPACE, bukan foto resmi brand — sumber gambar: mvp/img/source/products.py).
+  // Produk lain tetap ada di data, tapi tidak tampil sampai diaktifkan dari Admin → Produk.
+  const showcase = [
+    'wrd-pb-foam-oc', 'wrd-lt-whip100', 'wrd-micellar-gw', 'wrd-pb-micellar100', 'wrd-renew-toner',
+    'wrd-cs-exftoner', 'wrd-lt-ampoule30', 'wrd-acnederm-serum15', 'wrd-hydrarose-serum30', 'wrd-renew-daymoist',
+    'wrd-uv-aqua30', 'wrd-uv-active35', 'wrd-uv-essential40', 'wrd-uv-stick22', 'emn-bs-fw100',
+    'emn-mp-fw50', 'emn-skinbuddy50', 'emn-bs-toner50', 'emn-mp-gel20', 'emn-glorad-gel50',
+    'emn-sunbattle60', 'emn-lipmask-vp9', 'emn-hyalupeptide-02', 'khf-oac-fw100', 'khf-acnecalm-ss40',
+    'khf-matte-stick22', 'lbr-gb-mild100', 'lbr-br-revive10', 'lbr-bp-physical10', 'cry-oilserum30'
+  ];
+
   products.forEach(p => {
     p.usage = usageGuide[p.step];
+    p.image = showcase.includes(p.id) ? 'img/products/' + p.id + '.jpg' : null;
+    p.active = showcase.includes(p.id);
     p.officialUrl = officialPages[p.id] ? OFFICIAL_WARDAH + officialPages[p.id] : null;
     p.bestSeller = bestSellers.includes(p.id);
     p.bestSellerSource = p.bestSeller ? bestSellerSource : null;
