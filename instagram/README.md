@@ -113,7 +113,7 @@ Halo! Kami SKINSPACE.
 
 Kami bantu kamu pilih skincare dari Wardah, Emina, Kahf, LABORÉ, dan Crystallure yang pas sama jenis kulit dan budget kamu, pakai AI Skin Quiz gratis.
 
-Setelah dapat rekomendasi, checkout di website. Pesananmu masuk ke WhatsApp kami, dan produknya dikirim langsung dari official store brand.
+Setelah dapat rekomendasi, checkout di website dan kirim pesanannya lewat DM ke akun ini. Produknya dikirim langsung dari official store brand.
 
 Coba quiz-nya lewat link di bio.
 
@@ -124,11 +124,12 @@ Coba quiz-nya lewat link di bio.
 
 Supaya DM terjawab tanpa dibalas manual, atur di **Meta Business Suite → Kotak Masuk → Otomatisasi**. Kalau menu-nya berbeda di akunmu, cari fitur *pesan instan*, *FAQ*, atau *balasan tersimpan*.
 
-**Pesan sambutan (otomatis untuk chat pertama):**
+**Pesan sambutan (otomatis untuk chat pertama, termasuk saat pembeli mengirim pesan pesanan):**
 ```
 Halo, makasih udah mampir ke SKINSPACE!
 Mau cari skincare yang pas? Coba AI Skin Quiz gratis di sini: https://stephaniesilalahi23-png.github.io/skinspace/
-Setelah dapat rekomendasi, klik "+ Keranjang" lalu Checkout. Pesananmu otomatis masuk ke WhatsApp kami.
+Setelah dapat rekomendasi, klik "+ Keranjang" lalu Checkout. Pesan pesananmu otomatis tersalin, tinggal tempel & kirim di DM ini ya.
+Sudah kirim pesanan (kode SKS-…)? Admin akan membalas dengan total + ongkir secepatnya.
 ```
 
 **FAQ (tombol pertanyaan):**
@@ -136,9 +137,9 @@ Setelah dapat rekomendasi, klik "+ Keranjang" lalu Checkout. Pesananmu otomatis 
 | Pertanyaan | Jawaban |
 |---|---|
 | Produknya asli? | Asli. Kami membelikan pesananmu di official store brand (toko berlabel Mall/Official), lalu paket dikirim langsung dari sana ke alamatmu. |
-| Cara pesan? | Buka link di bio → pilih produk atau isi AI Skin Quiz → + Keranjang → Checkout → pesanan terkirim ke WhatsApp kami. Kami kirim total + ongkir, kamu transfer, lalu barang kami pesankan. |
+| Cara pesan? | Buka link di bio → pilih produk atau isi AI Skin Quiz → + Keranjang → Checkout → tempel pesan pesanan di DM ini. Kami kirim total + ongkir, kamu transfer, lalu barang kami pesankan. |
 | Cocok buat kulitku? | Coba AI Skin Quiz di link bio. Kalau kulitmu bermasalah serius (meradang, alergi, sedang hamil), konsultasi ke dokter kulit dulu ya. |
-| Kapan barang sampai? | Biasanya 2–5 hari setelah pembayaran, tergantung kurir dan kotamu. Nomor resi kami kirim lewat WhatsApp. |
+| Kapan barang sampai? | Biasanya 2–5 hari setelah pembayaran, tergantung kurir dan kotamu. Nomor resi kami kirim lewat DM. |
 
 ## 5. Ide Story & Reels berikutnya
 
@@ -149,6 +150,6 @@ Setelah dapat rekomendasi, klik "+ Keranjang" lalu Checkout. Pesananmu otomatis 
 ## Aturan yang perlu dijaga
 
 - Jangan menulis testimoni atau jumlah terjual yang tidak benar.
-- Nomor WhatsApp toko diisi di `mvp/data/shop-config.js` dan terlihat publik. Pakai nomor khusus toko (WhatsApp Business), dan jangan menaruh nomor rekening di website.
+- Setelah akun jadi, isi username toko di `mvp/data/shop-config.js` (`instagram: 'username'`, tanpa @) supaya tombol checkout membuka DM akun ini. Jangan menaruh nomor rekening di website.
 - Pembelian uji coba oleh pemilik toko boleh dipakai sebagai bukti alur jalan, tapi sebut sebagai **transaksi uji coba**, bukan pesanan pelanggan.
 - Jangan pakai logo atau foto resmi brand tanpa izin. Tulis harga yang sudah dicek, dan beri tanda kalau harganya referensi.

@@ -1,7 +1,9 @@
 /* SKINSPACE store: state + persistence (localStorage, fallback in-memory). Di produksi diganti API + PostgreSQL. */
 (function () {
   const D = window.SKINSPACE_DATA;
-  const SHOP = Object.assign({ mode: 'dropship', shopName: 'SKINSPACE', whatsapp: '', sourceStore: 'Shopee', markup: 0 }, window.SKINSPACE_SHOP || {});
+  const SHOP = Object.assign({ mode: 'dropship', shopName: 'SKINSPACE', orderChannel: 'instagram', instagram: '', whatsapp: '', sourceStore: 'Shopee', markup: 0 }, window.SKINSPACE_SHOP || {});
+  const IG = SHOP.orderChannel !== 'whatsapp';
+  const igUser = (String(SHOP.instagram || '').trim().replace(/^@/, '').match(/^[A-Za-z0-9._]{1,30}$/) || [''])[0];
   const DROP = SHOP.mode !== 'affiliate';
   const KEY = 'skinspace.v1';
   const mem = {};
@@ -19,7 +21,7 @@
     statuses: DROP ? ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'SHIPPED', 'DELIVERED', 'COMPLETED'] : ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'PACKED', 'SHIPPED', 'DELIVERED', 'COMPLETED'],
     statusLabel: { PENDING_PAYMENT: 'Menunggu pembayaran', PAID: 'Pembayaran terverifikasi', FORWARDED: 'Diteruskan ke supplier/gudang', PACKED: 'Dikemas', SHIPPED: 'Dikirim', DELIVERED: 'Diterima', COMPLETED: 'Selesai', CANCELLED: 'Dibatalkan', COMPLAINT: 'Komplain diproses' },
     lowStock: 5,
-    // 'dropship' = pesanan masuk ke WhatsApp toko, admin membelikan di official store dengan alamat pembeli (tanpa stok).
+    // 'dropship' = pesanan dikirim pembeli ke DM Instagram / WhatsApp toko, admin membelikan di official store dengan alamat pembeli (tanpa stok).
     // 'affiliate' = tombol "Beli di Shopee"; pembelian terjadi di official store.
     mode: DROP ? 'dropship' : 'affiliate',
     shop: SHOP
@@ -28,6 +30,9 @@
 
   const waNumber = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d; };
   const rp = n => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
+  // Jalur chat pesanan (data/shop-config.js → orderChannel)
+  CONFIG.chat = IG ? { channel: 'instagram', name: 'DM Instagram', short: 'DM', handle: igUser ? '@' + igUser : '' }
+    : { channel: 'whatsapp', name: 'WhatsApp', short: 'WA', handle: waNumber(SHOP.whatsapp).length >= 10 ? '+' + waNumber(SHOP.whatsapp) : '' };
 
   // PRNG deterministik untuk data demo
   function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
@@ -175,7 +180,11 @@
     waNumber, rp,
     /** Link WhatsApp (wa.me). Tanpa nomor → null. */
     waLink(number, text) { const n = waNumber(number); return n.length >= 10 ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(text) : null; },
-    /** Pesan pesanan yang dikirim pembeli ke WhatsApp toko (formatnya bisa diimpor kembali di Admin). */
+    /** Kontak toko sudah diatur? */
+    contactReady() { return IG ? !!igUser : !!this.waLink(SHOP.whatsapp, 'x'); },
+    /** Link chat ke toko. Instagram tidak bisa mengisi pesan otomatis → pesan disalin dulu oleh website. */
+    contactLink(text) { return IG ? (igUser ? 'https://ig.me/m/' + igUser : null) : this.waLink(SHOP.whatsapp, text); },
+    /** Pesan pesanan yang dikirim pembeli ke chat toko (formatnya bisa diimpor kembali di Admin). */
     orderMessage(o) {
       const one = s => String(s || '-').replace(/\s*\n\s*/g, ', ').trim() || '-';
       return [`Halo ${SHOP.shopName}, saya mau pesan:`, `Kode pesanan: ${o.id}`, '',
@@ -194,7 +203,7 @@
     shipMessage(o) {
       return `Halo ${o.customer.name}, pesanan ${o.id} sudah dikirim 📦\nKurir: ${o.courier}\nNo. resi: ${o.resi}\n\nPaket dikirim langsung dari official store brand. Terima kasih sudah belanja di ${SHOP.shopName}!`;
     },
-    /** Impor pesanan dari teks WhatsApp pembeli (format dari orderMessage). */
+    /** Impor pesanan dari teks chat pembeli (DM Instagram / WhatsApp) (format dari orderMessage). */
     importOrder(text) {
       const t = String(text || '');
       const code = (t.match(/SKS-\d{4}-[A-Z0-9]{5}/i) || [])[0];
@@ -203,10 +212,10 @@
         const p = this.product(m[3]); const qty = Math.max(1, parseInt(m[1], 10)); const msgPrice = parseInt(m[2].replace(/[.,]/g, ''), 10);
         if (p && p.purchasable) items.push({ id: p.id, name: p.name, price: p.price, cost: p.costAssumption, qty, msgPrice });
       }
-      if (!items.length) return { error: 'Tidak ada produk yang terbaca. Pastikan pesan disalin utuh dari WhatsApp (baris "1 x Rp… = Rp… [kode-produk]").' };
+      if (!items.length) return { error: 'Tidak ada produk yang terbaca. Pastikan pesan disalin utuh dari chat (baris "1 x Rp… = Rp… [kode-produk]").' };
       if (code && this.order(code)) return { error: `Pesanan ${code.toUpperCase()} sudah ada di daftar.`, order: this.order(code) };
       const field = k => ((t.match(new RegExp('^\\s*' + k + '\\s*:\\s*(.+)$', 'im')) || [])[1] || '').trim().replace(/^-$/, '');
-      const customer = { name: field('Nama') || 'Pembeli WhatsApp', phone: field('No\\. ?HP'), email: '', address: field('Alamat'), city: field('Kota\\/Kecamatan'), zone: '' };
+      const customer = { name: field('Nama') || 'Pembeli ' + CONFIG.chat.name, phone: field('No\\. ?HP'), email: '', address: field('Alamat'), city: field('Kota\\/Kecamatan'), zone: '' };
       const o = buildOrder({ items: items.map(({ msgPrice, ...i }) => i), customer, paymentMethod: 'transfer', id: code ? code.toUpperCase() : undefined });
       o.note = field('Catatan'); o.imported = true;
       const diff = items.filter(i => i.msgPrice && i.msgPrice !== i.price);

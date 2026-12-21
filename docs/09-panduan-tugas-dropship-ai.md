@@ -4,7 +4,7 @@ Dokumen ini menjelaskan cara menjalankan dan membuktikan (dengan screenshot) tug
 
 > Bikin sistem dropshipper pakai AI yang otomatis, bikin Instagram toko, pakai barang best seller, minimal 1 barang terjual (boleh dibeli sendiri). Hasil cukup di-screenshot.
 
-Website berjalan dalam **mode dropship**. Pembeli membayar ke SKINSPACE (kamu). Kamu lalu membelikan barangnya di official store brand dengan alamat pembeli, sehingga paket dikirim langsung ke pembeli. Kamu tidak perlu menyimpan stok.
+Website berjalan dalam **mode dropship**. Pembeli memesan lewat DM Instagram toko dan membayar ke SKINSPACE (kamu). Kamu lalu membelikan barangnya di official store brand dengan alamat pembeli, sehingga paket dikirim langsung ke pembeli. Kamu tidak perlu menyimpan stok.
 
 ## Bagaimana sistemnya bekerja
 
@@ -13,19 +13,19 @@ flowchart LR
   IG[Instagram toko\nlink di bio] --> WEB[Website SKINSPACE]
   WEB --> AI[AI Skin Quiz + chatbot\nrekomendasi sesuai kulit & budget]
   AI --> CO[Keranjang → Checkout]
-  CO --> WA[Pesanan otomatis\nmasuk WhatsApp toko]
-  WA --> BAYAR[Pembeli bayar\nke SKINSPACE]
+  CO --> DM[Pesan pesanan tersalin otomatis\n→ dikirim ke DM Instagram toko]
+  DM --> BAYAR[Pembeli bayar\nke SKINSPACE]
   BAYAR --> BELI[Kamu beli di official store\npakai ALAMAT PEMBELI]
   BELI --> KIRIM[Official store kirim\nlangsung ke pembeli]
-  KIRIM --> RESI[Resi dicatat di Admin\n& dikirim ke pembeli via WA]
+  KIRIM --> RESI[Resi dicatat di Admin\n& dikirim ke pembeli via DM]
 ```
 
 | Bagian | Siapa yang mengerjakan | Otomatis? |
 |---|---|---|
 | Menjawab "produk apa yang cocok?" | AI Skin Quiz & chatbot di website | Ya |
 | Menyusun rutinitas sesuai budget | AI Budget Matching | Ya |
-| Membuat pesanan lengkap (kode, produk, alamat) & mengirimnya ke WhatsApp toko | Website (checkout) | Ya, pembeli cukup tekan Kirim |
-| Membuat pesan tagihan & pesan resi untuk pembeli | Admin → Pesanan (tombol "Kirim tagihan (WA)" dan "Kirim resi (WA)") | Ya, pesannya otomatis tersusun |
+| Membuat pesan pesanan lengkap (kode, produk, alamat), menyalinnya, dan membuka DM Instagram toko | Website (checkout) | Ya, pembeli tinggal tempel (paste) & kirim |
+| Membuat pesan tagihan & pesan resi untuk pembeli | Admin → Pesanan (tombol "Salin tagihan" dan "Salin resi") | Ya, pesannya otomatis tersusun, kamu tinggal tempel di DM |
 | Menghitung untung per pesanan | Admin (dana masuk − total bayar di official store) | Ya |
 | Cek ongkir ke alamat pembeli | Kamu, lewat keranjang Shopee | Tidak |
 | Mengecek transfer masuk | Kamu | Tidak |
@@ -34,7 +34,7 @@ flowchart LR
 | Membalas DM Instagram pertama | Pesan otomatis Meta Business Suite | Ya, setelah diatur |
 | Membuat akun & posting konten | Kamu | Tidak |
 
-**Kenapa masih ada langkah manual:** ParagonCorp tidak punya program dropship resmi yang terbuka (lihat `03-supplier-and-operations.md`), jadi tidak ada sistem supplier yang bisa disambungkan otomatis. Yang bisa diotomatiskan sudah diotomatiskan: rekomendasi, pembuatan pesanan, pesan WhatsApp, dan pencatatan untung. Membayar ke official store tetap kamu lakukan sendiri, karena itu memakai akun dan uangmu.
+**Kenapa masih ada langkah manual:** ParagonCorp tidak punya program dropship resmi yang terbuka (lihat `03-supplier-and-operations.md`), jadi tidak ada sistem supplier yang bisa disambungkan otomatis. Yang bisa diotomatiskan sudah diotomatiskan: rekomendasi, pembuatan pesanan, penyusunan pesan DM, dan pencatatan untung. Membayar ke official store tetap kamu lakukan sendiri, karena itu memakai akun dan uangmu.
 
 **Sumber barang:** belilah selalu di toko berlabel **Mall / Official Store** brand tersebut (Wardah, Emina, Kahf, LABORÉ, Crystallure) agar produknya asli. Kalau official store punya opsi nama pengirim, isi dengan "SKINSPACE".
 
@@ -44,14 +44,19 @@ flowchart LR
 
 ## Langkah-langkah
 
-### A. Website (sudah jadi) — isi nomor WhatsApp toko
+### A. Website (sudah jadi) — isi username Instagram toko
 Alamat: https://stephaniesilalahi23-png.github.io/skinspace/
 
-1. Buka https://github.com/stephaniesilalahi23-png/skinspace/blob/main/mvp/data/shop-config.js → ikon pensil.
-2. Isi `whatsapp: '62…'`. Contoh: 0812 3456 7890 ditulis `'6281234567890'`.
-3. Klik **Commit changes**. Website berubah dalam 1–2 menit.
+Pesanan dikirim lewat **DM Instagram** toko, jadi nomor HP kamu tidak tampil di website.
 
-Nomor ini akan **terlihat publik**. Sebaiknya pakai nomor khusus toko (WhatsApp Business), bukan nomor pribadi. Jangan menulis nomor rekening di file itu. Rekening diisi di **Admin → Pesanan → Info pembayaran di tagihan**, dan hanya tersimpan di browser kamu.
+1. Buat akun Instagram toko dulu (langkah B).
+2. Buka https://github.com/stephaniesilalahi23-png/skinspace/blob/main/mvp/data/shop-config.js → ikon pensil.
+3. Isi `instagram: '…'` dengan username toko **tanpa @**, contoh `'skinspace.id'`.
+4. Klik **Commit changes**. Website berubah dalam 1–2 menit.
+
+Jangan menulis nomor rekening di file itu (file-nya publik). Rekening diisi di **Admin → Pesanan → Info pembayaran di tagihan**, dan hanya tersimpan di browser kamu.
+
+Kalau suatu saat mau pakai WhatsApp: ganti `orderChannel` ke `'whatsapp'` dan isi `whatsapp: '62…'` (nomornya akan terlihat publik).
 
 ### B. Instagram toko
 Ikuti `instagram/README.md`: buat akun, pasang foto profil & bio, upload 6 postingan, aktifkan pesan otomatis.
@@ -63,14 +68,14 @@ Yang paling meyakinkan adalah meminta teman atau keluarga memesan. Kalau tidak a
 1. Buka Instagram toko → klik link di bio.
 2. Isi **AI Skin Quiz** atau buka produk **Best Seller** → **+ Keranjang** atau **Beli sekarang**.
    - Pilihan paling murah: Wardah Perfect Bright Creamy Foam Bright + Oil Control (harga resmi Rp22.500).
-3. **Checkout** → isi nama, nomor HP, dan alamat → **Kirim pesanan via WhatsApp** → tekan Kirim di WhatsApp.
+3. **Checkout** → isi nama, nomor HP penerima, dan alamat → **Kirim pesanan via DM Instagram**. Pesan pesanan otomatis tersalin dan DM Instagram toko terbuka → tekan lama kolom chat → **Tempel** → Kirim.
 
 **Sebagai admin (kamu):**
-4. Buka website → **Admin → Pesanan**. Salin pesan pesanan dari WhatsApp, tempel di **Impor pesanan dari WhatsApp**.
-5. Buka produk di official store Shopee, masukkan ke keranjang dengan **alamat pembeli** untuk melihat ongkir. Isi ongkir → **Simpan ongkir** → **Kirim tagihan (WA)**.
+4. Buka website → **Admin → Pesanan**. Salin pesan pesanan dari DM Instagram (di HP: tekan lama → Salin; di laptop: blok teksnya → Ctrl+C), lalu tempel di **Impor pesanan dari DM Instagram**.
+5. Buka produk di official store Shopee, masukkan ke keranjang dengan **alamat pembeli** untuk melihat ongkir. Isi ongkir → **Simpan ongkir** → **Salin tagihan** → tempel & kirim di DM pembeli.
 6. Setelah transfer masuk → **Pembayaran diterima**.
 7. Checkout di official store dengan alamat pembeli. Isi **Total bayar di Shopee** → **Sudah dipesan**.
-8. Setelah official store mengirim barang, isi kurir & nomor resi → **Simpan resi** → **Kirim resi (WA)**.
+8. Setelah official store mengirim barang, isi kurir & nomor resi → **Simpan resi** → **Salin resi** → tempel & kirim di DM pembeli.
 9. Setelah barang sampai → **Tandai diterima** → **Selesaikan**.
 
 Data Admin tersimpan di browser yang kamu pakai. Kerjakan langkah admin selalu di browser yang sama (misalnya Chrome di laptop).
@@ -87,10 +92,10 @@ Aturan untuk transaksi uji coba:
 | 2 | Hasil AI Skin Quiz (rutinitas + total harga) | Sudah disiapkan di `screenshots/` |
 | 3 | Chatbot AI menjawab pertanyaan produk & cara pesan | Sudah disiapkan di `screenshots/` |
 | 4 | Halaman produk Best Seller dengan tombol "+ Keranjang" / "Beli sekarang" | Sudah disiapkan di `screenshots/` |
-| 5 | Checkout & halaman "Kirim ke WhatsApp" | Sudah disiapkan di `screenshots/` (contoh) — ulangi dengan pesanan asli |
+| 5 | Checkout & halaman "Kirim ke DM Instagram" | Sudah disiapkan di `screenshots/` (contoh) — ulangi dengan pesanan asli |
 | 6 | Admin → Pesanan (alur dropship) | Sudah disiapkan di `screenshots/` (contoh) — ulangi dengan pesanan asli |
 | 7 | Profil Instagram toko (foto, bio, link, 6 postingan) | **Kamu**, dari HP |
-| 8 | Pesan pesanan masuk di WhatsApp toko + tagihan terkirim | **Kamu** |
+| 8 | Pesan pesanan masuk di DM Instagram toko + tagihan terkirim | **Kamu** |
 | 9 | Pesanan berhasil di official store Shopee (alamat pembeli) | **Kamu** — sensor alamat & nomor HP sebelum dibagikan |
 | 10 | Status dikirim + nomor resi, dan Admin berstatus "Selesai" | **Kamu** |
 

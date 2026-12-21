@@ -3,6 +3,7 @@
   const D = window.SKINSPACE_DATA, S = window.Store, A = window.SkinApp;
   const { esc, fmt, brandOf, catName, dateFmt } = A;
   const DROP = S.CONFIG.mode === 'dropship', SHOP = S.CONFIG.shop;
+  const CH = S.CONFIG.chat.name, IGM = S.CONFIG.chat.channel === 'instagram';
   const $ = (s, el = document) => el.querySelector(s); const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   let tab = 'overview';
   const TABS = [['overview', '📊 Ringkasan'], ['orders', '📦 Pesanan'], ['products', '🧴 Produk'], ['stock', '📉 Stok supplier'], ['brands', '🏷️ Brand'], ['suppliers', '🤝 Supplier'], ['transactions', '💳 Transaksi'], ['reports', '📈 Laporan']];
@@ -39,10 +40,10 @@
       const clicks = S.state.clicks || []; const byId = {}; clicks.forEach(c => { byId[c.id] = (byId[c.id] || 0) + 1; });
       const topClicks = Object.entries(byId).sort((a, b) => b[1] - a[1]).slice(0, 5);
       return `${S.hasDemo() ? `<div class="notice warn small">⚠️ Dashboard sedang menampilkan <b>data demo (simulasi)</b>, bukan penjualan sungguhan. <button class="btn sm ghost" id="clearDemo">Hapus data demo</button></div>` : `<div class="notice info small">Tidak ada data demo. Angka di bawah hanya dari aktivitas di browser ini. <button class="btn sm ghost" id="loadDemo">Muat data demo (simulasi)</button></div>`}
-      ${DROP ? `<div class="card" style="margin-top:14px"><div class="row between"><h3>Mode dropship</h3>${S.waLink(SHOP.whatsapp, 'x') ? `<span class="pill ok">WhatsApp toko: +${esc(S.waNumber(SHOP.whatsapp))}</span>` : '<span class="pill warn">Nomor WhatsApp belum diatur</span>'}</div>
-        <p class="small muted">Pesanan pembeli masuk ke WhatsApp toko. Tempel pesannya di <b>Pesanan → Impor dari WhatsApp</b>, lalu ikuti tombolnya: ongkir → tagihan → bayar diterima → beli di ${esc(SHOP.sourceStore)} dengan alamat pembeli → resi.</p>
+      ${DROP ? `<div class="card" style="margin-top:14px"><div class="row between"><h3>Mode dropship</h3>${S.contactReady() ? `<span class="pill ok">${esc(CH)} toko: ${esc(S.CONFIG.chat.handle)}</span>` : `<span class="pill warn">${IGM ? 'Username Instagram' : 'Nomor WhatsApp'} toko belum diatur</span>`}</div>
+        <p class="small muted">Pesanan pembeli masuk ke ${esc(CH)} toko. Tempel pesannya di <b>Pesanan → Impor pesanan</b>, lalu ikuti tombolnya: ongkir → tagihan → bayar diterima → beli di ${esc(SHOP.sourceStore)} dengan alamat pembeli → resi.</p>
         <div class="grid g3" style="margin-top:8px">${[['PENDING_PAYMENT', 'Menunggu ongkir / bayar'], ['PAID', 'Perlu dibelikan'], ['FORWARDED', 'Perlu input resi']].map(([st, l]) => `<div><div class="stat" style="font-size:26px">${S.state.orders.filter(o => o.status === st).length}</div><div class="small muted">${l}</div></div>`).join('')}</div>
-        ${S.waLink(SHOP.whatsapp, 'x') ? '' : '<p class="small">Isi nomor di <code>mvp/data/shop-config.js</code> (format 62…). Nomor ini akan terlihat publik di website.</p>'}</div>` : `<div class="card" style="margin-top:14px"><div class="row between"><h3>Mode affiliate · klik tombol Beli</h3><span class="v" style="font-size:26px;font-weight:700">${clicks.length}</span></div>
+        ${S.contactReady() ? '' : IGM ? '<p class="small">Isi username Instagram toko di <code>mvp/data/shop-config.js</code> (tanpa @).</p>' : '<p class="small">Isi nomor di <code>mvp/data/shop-config.js</code> (format 62…). Nomor ini akan terlihat publik di website.</p>'}</div>` : `<div class="card" style="margin-top:14px"><div class="row between"><h3>Mode affiliate · klik tombol Beli</h3><span class="v" style="font-size:26px;font-weight:700">${clicks.length}</span></div>
         <p class="small muted">Klik ke toko resmi yang tercatat di browser ini. Pesanan &amp; komisi sungguhan dipantau di dashboard program affiliate (mis. Shopee Affiliate).</p>
         ${topClicks.length ? `<table>${topClicks.map(([id, n]) => `<tr class="small"><td>${esc((S.product(id) || { name: id }).name)}</td><td style="text-align:right"><b>${n}</b></td></tr>`).join('')}</table>` : '<p class="small muted">Belum ada klik.</p>'}</div>`}
       <div class="grid g4" style="margin-top:14px">
@@ -80,7 +81,7 @@
       <p class="small muted">Mengisi harga pada produk berstatus "verifikasi" langsung membuatnya bisa dibeli (status harga → indikatif). Perubahan disimpan lokal di MVP.</p>`;
     },
     stock() {
-      if (DROP) return `<div class="notice info small">Mode dropship: SKINSPACE tidak menyimpan stok. Ketersediaan mengikuti official store brand — cek saat membelikan pesanan (Pesanan → "Cari di ${esc(SHOP.sourceStore)}"). Bila produk habis, kabari pembeli lewat WhatsApp dan tawarkan pengganti atau refund.</div>`;
+      if (DROP) return `<div class="notice info small">Mode dropship: SKINSPACE tidak menyimpan stok. Ketersediaan mengikuti official store brand — cek saat membelikan pesanan (Pesanan → "Cari di ${esc(SHOP.sourceStore)}"). Bila produk habis, kabari pembeli lewat ${esc(CH)} dan tawarkan pengganti atau refund.</div>`;
       const list = S.products().filter(p => p.purchasable).sort((a, b) => S.stockOf(a.id) - S.stockOf(b.id));
       return `<div class="notice info small">MVP: stok = stok milik SKINSPACE / alokasi supplier. Produksi: sinkron harian dari price-list & stok supplier (Google Sheet/API) + alert WhatsApp bila ≤ ${S.CONFIG.lowStock}.</div>
       <div class="card table-wrap" style="margin-top:12px"><table><tr><th>Produk</th><th>Stok</th><th>Status</th><th>Terjual 30 hr</th><th>Perkiraan habis</th><th>Restock</th></tr>
@@ -125,7 +126,7 @@
   function dropshipOrders() {
     const f = views._of || 'open';
     const list = S.state.orders.filter(o => f === 'all' ? true : f === 'open' ? ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'SHIPPED', 'DELIVERED', 'COMPLAINT'].includes(o.status) : o.status === f);
-    const wa = (o, text, label) => { const l = S.waLink(o.customer.phone, text); return l ? `<a class="btn sm" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>` : `<span class="small muted">No. HP pembeli tidak valid</span>`; };
+    const wa = (o, text, label) => { if (IGM) return `<button class="btn sm" data-copytext="${esc(text)}">${label.replace('Kirim', 'Salin').replace(' (WA)', '')}</button>`; const l = S.waLink(o.customer.phone, text); return l ? `<a class="btn sm" href="${esc(l)}" target="_blank" rel="noopener">${label}</a>` : `<span class="small muted">No. HP pembeli tidak valid</span>`; };
     const act = o => {
       if (o.status === 'PENDING_PAYMENT') return `<div class="row"><input type="number" min="0" step="500" data-shipin="${o.id}" value="${o.shippingPending ? '' : o.shipping}" placeholder="Ongkir" style="width:96px" aria-label="Ongkir"><button class="btn sm ghost" data-ship="${o.id}">Simpan ongkir</button></div>
         ${o.shippingPending ? '<div class="small muted">Cek ongkir: masukkan produk ke keranjang ' + esc(SHOP.sourceStore) + ' dengan alamat pembeli.</div>' : `<div class="row" style="margin-top:6px">${wa(o, S.billMessage(o), 'Kirim tagihan (WA)')}<button class="btn sm primary" data-paid="${o.id}">Pembayaran diterima</button></div>`}`;
@@ -137,7 +138,7 @@
       return '';
     };
     return `<div class="grid g2" style="margin-bottom:14px">
-      <div class="card"><h3>📥 Impor pesanan dari WhatsApp</h3><p class="small muted">Di chat WhatsApp pembeli: tekan lama pesan pesanan → Salin. Tempel di sini.</p>
+      <div class="card"><h3>📥 Impor pesanan dari ${esc(CH)}</h3><p class="small muted">${IGM ? 'Di DM Instagram pembeli: tekan lama pesan pesanan → Salin (di laptop: blok teksnya → Ctrl+C).' : 'Di chat WhatsApp pembeli: tekan lama pesan pesanan → Salin.'} Tempel di sini.</p>
         <textarea id="impText" rows="5" placeholder="Halo SKINSPACE, saya mau pesan:&#10;Kode pesanan: SKS-…"></textarea><button class="btn primary sm" id="impBtn" style="margin-top:6px">Impor pesanan</button></div>
       <div class="card"><h3>💳 Info pembayaran di tagihan</h3><p class="small muted">Rekening / e-wallet tujuan transfer. Tersimpan <b>hanya di browser ini</b>, tidak tampil di website.</p>
         <textarea id="payInfo" rows="3" placeholder="mis. BCA 123xxxx a.n. Nama Kamu / DANA 08xx">${esc(S.state.admin.paymentInfo || '')}</textarea><button class="btn sm ghost" id="payInfoSave" style="margin-top:6px">Simpan</button></div></div>
@@ -148,7 +149,7 @@
         <td class="small">${o.items.map(i => `${i.qty}× ${esc(i.name)}`).join('<br>')}${o.priceWarning ? `<div class="pill warn">${esc(o.priceWarning)}</div>` : ''}</td>
         <td class="small">${fmt(o.total)}${o.shippingPending ? '<br><span class="muted">+ ongkir?</span>' : ''}${o.supplierCost != null ? `<br><span class="muted">modal ${fmt(o.supplierCost)}</span><br><b style="color:${o.total - o.supplierCost >= 0 ? 'var(--ok)' : 'var(--danger, #c0392b)'}">untung ${fmt(o.total - o.supplierCost)}</b>` : ''}</td>
         <td>${pill(o.status)}${o.resi ? `<div class="small muted">${esc(o.courier || '')} ${esc(o.resi)}</div>` : ''}</td>
-        <td>${act(o)}${['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'COMPLAINT'].includes(o.status) ? ` <button class="btn sm ghost" data-cancel="${o.id}" style="margin-top:6px">${o.status === 'COMPLAINT' || o.status === 'PAID' || o.status === 'FORWARDED' ? 'Batalkan & refund' : 'Batalkan'}</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada pesanan. Pesanan dari website masuk ke WhatsApp toko — tempel pesannya di kotak impor di atas.</td></tr>'}</table></div>
+        <td>${act(o)}${['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'COMPLAINT'].includes(o.status) ? ` <button class="btn sm ghost" data-cancel="${o.id}" style="margin-top:6px">${o.status === 'COMPLAINT' || o.status === 'PAID' || o.status === 'FORWARDED' ? 'Batalkan & refund' : 'Batalkan'}</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada pesanan. Pesanan dari website masuk ke ${esc(CH)} toko — tempel pesannya di kotak impor di atas.</td></tr>'}</table></div>
       <p class="small muted">Alur dropship: pesan WA masuk → impor → isi ongkir → kirim tagihan → pembayaran diterima → beli di ${esc(SHOP.sourceStore)} (official store) dengan <b>alamat pembeli</b>, catat total bayar → input resi → kirim resi ke pembeli → diterima → selesai.</p>`;
   }
 
@@ -164,6 +165,7 @@
     $$('[data-ship]').forEach(b => b.addEventListener('click', () => { const v = val('data-shipin', b.dataset.ship); if (v === '') return A.toast('Isi ongkir (0 bila gratis ongkir)'); S.setShipping(b.dataset.ship, +v); A.toast('Ongkir disimpan — kirim tagihan ke pembeli'); rerender(); }));
     $$('[data-fwd]').forEach(b => b.addEventListener('click', () => { const r = S.advance(b.dataset.fwd, { supplierCost: +val('data-costin', b.dataset.fwd) }); A.toast(r === 'cost' ? 'Isi total bayar di official store dulu' : 'Tercatat: sudah dipesan ke official store'); rerender(); }));
     $$('[data-shipped]').forEach(b => b.addEventListener('click', () => { const id = b.dataset.shipped; const r = S.advance(id, { courier: val('data-courier', id), resi: val('data-resi', id) }); A.toast(r === 'resi' ? 'Isi nomor resi dulu' : 'Resi disimpan — kirim ke pembeli lewat WA'); rerender(); }));
+    $$('[data-copytext]').forEach(b => b.addEventListener('click', () => { A.toast(A.copyNow(b.dataset.copytext) ? 'Disalin — tempel di DM pembeli' : 'Gagal menyalin'); }));
     const ib = $('#impBtn'); if (ib) ib.addEventListener('click', () => { const r = S.importOrder($('#impText').value); if (r.error) { A.toast(r.error); return; } A.toast('Pesanan ' + r.order.id + ' diimpor'); views._of = 'open'; rerender(); });
     const ps = $('#payInfoSave'); if (ps) ps.addEventListener('click', () => { S.setAdmin({ paymentInfo: $('#payInfo').value.trim() }); A.toast('Info pembayaran disimpan di browser ini'); });
     // Konfirmasi dua langkah (dialog confirm() bisa diblokir di frame tertanam)
