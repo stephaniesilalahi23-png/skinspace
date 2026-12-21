@@ -57,7 +57,7 @@ Pembelian oleh pemilik toko sah sebagai **uji coba alur**, tapi:
 
 | No | Screenshot | Sumber |
 |---|---|---|
-| 1 | Halaman depan website (bagian "Cara kerja" & "Best Seller") | Sudah disiapkan di `screenshots/` |
+| 1 | Halaman depan website (bagian "Cara kerja" & "Best Seller") + katalog 30 produk bergambar | Sudah disiapkan di `screenshots/` |
 | 2 | Hasil AI Skin Quiz (rutinitas + total harga) | Sudah disiapkan di `screenshots/` |
 | 3 | Chatbot AI menjawab pertanyaan produk | Sudah disiapkan di `screenshots/` |
 | 4 | Halaman produk Best Seller dengan tombol "Beli" | Sudah disiapkan di `screenshots/` |
