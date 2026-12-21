@@ -47,7 +47,7 @@ Instagram menaruh postingan terbaru di kiri atas. Supaya postingan perkenalan ta
 Belanja skincare sering bikin bingung: produknya banyak, takut salah pilih, takut barang palsu.
 
 Di SKINSPACE:
-1. Kamu beli langsung di toko resmi, jadi produknya asli. Pembayaran & pengiriman ditangani toko itu.
+1. Produk asli: kami belikan di official store brand, lalu paket dikirim langsung ke alamat kamu.
 2. Harga & label best seller kami ambil dari sumber yang bisa dicek.
 3. AI menyusun rutinitas yang gak lewat budget kamu.
 
@@ -90,7 +90,7 @@ BEST SELLER di situs resmi Wardah: Perfect Bright Creamy Foam Bright + Oil Contr
 Untuk kulit berminyak & kombinasi yang mau wajah tampak lebih cerah. Pakai pagi & malam.
 Harga resmi di wardahbeauty.com: Rp22.500 (dicek Desember 2026).
 
-Beli lewat link di bio.
+Pesan lewat link di bio, atau DM kami.
 
 #wardah #wardahperfectbright #facialfoam #skincaremurah
 ```
@@ -102,7 +102,7 @@ BEST SELLER di situs resmi Wardah: UV Shield Essential Gel Sunscreen Serum SPF 3
 Teksturnya gel serum, cocok buat kulit berminyak, kombinasi, dan normal. Pakai pagi sebagai langkah terakhir skincare.
 Harga referensi di marketplace sekitar Rp40–43 rb, bisa berubah.
 
-Beli lewat link di bio.
+Pesan lewat link di bio, atau DM kami.
 
 #sunscreen #wardahuvshield #sunscreenmurah #skincareindonesia
 ```
@@ -113,7 +113,7 @@ Halo! Kami SKINSPACE.
 
 Kami bantu kamu pilih skincare dari Wardah, Emina, Kahf, LABORÉ, dan Crystallure yang pas sama jenis kulit dan budget kamu, pakai AI Skin Quiz gratis.
 
-Setelah dapat rekomendasi, kamu beli langsung di toko resmi.
+Setelah dapat rekomendasi, checkout di website. Pesananmu masuk ke WhatsApp kami, dan produknya dikirim langsung dari official store brand.
 
 Coba quiz-nya lewat link di bio.
 
@@ -128,17 +128,17 @@ Supaya DM terjawab tanpa dibalas manual, atur di **Meta Business Suite → Kotak
 ```
 Halo, makasih udah mampir ke SKINSPACE!
 Mau cari skincare yang pas? Coba AI Skin Quiz gratis di sini: https://stephaniesilalahi23-png.github.io/skinspace/
-Setelah dapat rekomendasi, klik "Beli" untuk belanja langsung di toko resmi.
+Setelah dapat rekomendasi, klik "+ Keranjang" lalu Checkout. Pesananmu otomatis masuk ke WhatsApp kami.
 ```
 
 **FAQ (tombol pertanyaan):**
 
 | Pertanyaan | Jawaban |
 |---|---|
-| Produknya asli? | Kamu beli langsung di toko resmi lewat tombol "Beli" di website kami, jadi produk dikirim oleh toko tersebut. |
-| Cara pesan? | Buka link di bio → pilih produk atau isi AI Skin Quiz → klik "Beli" → bayar di toko tujuan. |
+| Produknya asli? | Asli. Kami membelikan pesananmu di official store brand (toko berlabel Mall/Official), lalu paket dikirim langsung dari sana ke alamatmu. |
+| Cara pesan? | Buka link di bio → pilih produk atau isi AI Skin Quiz → + Keranjang → Checkout → pesanan terkirim ke WhatsApp kami. Kami kirim total + ongkir, kamu transfer, lalu barang kami pesankan. |
 | Cocok buat kulitku? | Coba AI Skin Quiz di link bio. Kalau kulitmu bermasalah serius (meradang, alergi, sedang hamil), konsultasi ke dokter kulit dulu ya. |
-| Kapan barang sampai? | Pengiriman diatur oleh toko tempat kamu membeli; nomor resi ada di aplikasi toko tersebut. |
+| Kapan barang sampai? | Biasanya 2–5 hari setelah pembayaran, tergantung kurir dan kotamu. Nomor resi kami kirim lewat WhatsApp. |
 
 ## 5. Ide Story & Reels berikutnya
 
@@ -149,5 +149,6 @@ Setelah dapat rekomendasi, klik "Beli" untuk belanja langsung di toko resmi.
 ## Aturan yang perlu dijaga
 
 - Jangan menulis testimoni atau jumlah terjual yang tidak benar.
+- Nomor WhatsApp toko diisi di `mvp/data/shop-config.js` dan terlihat publik. Pakai nomor khusus toko (WhatsApp Business), dan jangan menaruh nomor rekening di website.
 - Pembelian uji coba oleh pemilik toko boleh dipakai sebagai bukti alur jalan, tapi sebut sebagai **transaksi uji coba**, bukan pesanan pelanggan.
 - Jangan pakai logo atau foto resmi brand tanpa izin. Tulis harga yang sudah dicek, dan beri tanda kalau harganya referensi.

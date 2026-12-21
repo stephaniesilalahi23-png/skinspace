@@ -1,6 +1,8 @@
 /* SKINSPACE store: state + persistence (localStorage, fallback in-memory). Di produksi diganti API + PostgreSQL. */
 (function () {
   const D = window.SKINSPACE_DATA;
+  const SHOP = Object.assign({ mode: 'dropship', shopName: 'SKINSPACE', whatsapp: '', sourceStore: 'Shopee', markup: 0 }, window.SKINSPACE_SHOP || {});
+  const DROP = SHOP.mode !== 'affiliate';
   const KEY = 'skinspace.v1';
   const mem = {};
   const storage = {
@@ -12,13 +14,20 @@
   const CONFIG = {
     shippingZones: { jabodetabek: { label: 'Jabodetabek', fee: 10000, eta: '1–2 hari' }, jawa: { label: 'Jawa (luar Jabodetabek)', fee: 15000, eta: '2–3 hari' }, luar: { label: 'Luar Jawa', fee: 25000, eta: '3–7 hari' } },
     freeShippingMin: 150000, freeShippingCap: 10000,
-    paymentMethods: { qris: { label: 'QRIS', feePct: 0.007, feeFlat: 0 }, va: { label: 'Virtual Account', feePct: 0, feeFlat: 4000 }, ewallet: { label: 'E-wallet (GoPay/OVO/DANA)', feePct: 0.02, feeFlat: 0 } },
-    statuses: ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'PACKED', 'SHIPPED', 'DELIVERED', 'COMPLETED'],
+    paymentMethods: { transfer: { label: 'Transfer / e-wallet (manual)', feePct: 0, feeFlat: 0 }, qris: { label: 'QRIS', feePct: 0.007, feeFlat: 0 }, va: { label: 'Virtual Account', feePct: 0, feeFlat: 4000 }, ewallet: { label: 'E-wallet (GoPay/OVO/DANA)', feePct: 0.02, feeFlat: 0 } },
+    // Dropship: tidak ada tahap "dikemas" milik sendiri — official store yang mengemas & mengirim.
+    statuses: DROP ? ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'SHIPPED', 'DELIVERED', 'COMPLETED'] : ['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'PACKED', 'SHIPPED', 'DELIVERED', 'COMPLETED'],
     statusLabel: { PENDING_PAYMENT: 'Menunggu pembayaran', PAID: 'Pembayaran terverifikasi', FORWARDED: 'Diteruskan ke supplier/gudang', PACKED: 'Dikemas', SHIPPED: 'Dikirim', DELIVERED: 'Diterima', COMPLETED: 'Selesai', CANCELLED: 'Dibatalkan', COMPLAINT: 'Komplain diproses' },
     lowStock: 5,
-    // 'affiliate' = pembelian sungguhan terjadi di official store (tanpa stok); checkout SKINSPACE hanya simulasi
-    mode: 'affiliate'
+    // 'dropship' = pesanan masuk ke WhatsApp toko, admin membelikan di official store dengan alamat pembeli (tanpa stok).
+    // 'affiliate' = tombol "Beli di Shopee"; pembelian terjadi di official store.
+    mode: DROP ? 'dropship' : 'affiliate',
+    shop: SHOP
   };
+  if (DROP) Object.assign(CONFIG.statusLabel, { PENDING_PAYMENT: 'Menunggu konfirmasi & pembayaran', PAID: 'Pembayaran diterima', FORWARDED: 'Dipesan ke official store', SHIPPED: 'Dikirim official store' });
+
+  const waNumber = raw => { let d = String(raw || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); else if (d.startsWith('8')) d = '62' + d; return d; };
+  const rp = n => 'Rp' + Math.round(n || 0).toLocaleString('id-ID');
 
   // PRNG deterministik untuk data demo
   function rng(seed) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }; }
@@ -43,13 +52,15 @@
       }
       const created = now - Math.floor(r() * 30) * 86400000 - Math.floor(r() * 86400000);
       const zone = zones[Math.floor(r() * 3)];
-      const pm = ['qris', 'va', 'ewallet'][Math.floor(r() * 3)];
-      const o = buildOrder({ items, customer: { name: names[Math.floor(r() * names.length)] + ' (demo)', phone: '08xx', email: 'demo@example.com', address: '-', city: '-', zone }, paymentMethod: pm, createdAt: created });
+      const pm = DROP ? (r(), 'transfer') : ['qris', 'va', 'ewallet'][Math.floor(r() * 3)];
+      const o = buildOrder({ items, customer: { name: names[Math.floor(r() * names.length)] + ' (demo)', phone: '08xx', email: 'demo@example.com', address: '-', city: '-', zone }, paymentMethod: pm, createdAt: created, shipping: DROP ? CONFIG.shippingZones[zone].fee : undefined });
       const age = (now - created) / 86400000;
-      const stage = age > 6 ? 6 : age > 3 ? 5 : age > 1 ? 4 : 2;
-      for (let s = 1; s <= stage; s++) o.history.push({ status: CONFIG.statuses[s], at: created + s * 3600000 * 6 });
-      o.status = CONFIG.statuses[stage];
-      if (stage >= 4) { o.courier = 'JNE REG'; o.resi = 'DEMO' + (100000 + i); }
+      const st = CONFIG.statuses;
+      const stage = st.indexOf(age > 6 ? 'COMPLETED' : age > 3 ? 'DELIVERED' : age > 1 ? 'SHIPPED' : DROP ? 'FORWARDED' : 'PAID');
+      for (let s = 1; s <= stage; s++) o.history.push({ status: st[s], at: created + s * 3600000 * 6 });
+      o.status = st[stage];
+      if (stage >= st.indexOf('SHIPPED')) { o.courier = 'JNE REG'; o.resi = 'DEMO' + (100000 + i); }
+      if (DROP && stage >= st.indexOf('FORWARDED')) o.supplierCost = o.items.reduce((a, it) => a + it.price * it.qty, 0) - (SHOP.markup || 0) * o.items.reduce((a, it) => a + it.qty, 0) + o.shipping;
       o.demo = true;
       orders.push(o);
     }
@@ -57,8 +68,15 @@
   }
 
   /** Kalkulasi harga terpusat (dipakai keranjang, checkout, dan order). */
-  function pricing(items, zoneKey, paymentMethod, voucher) {
+  function pricing(items, zoneKey, paymentMethod, voucher, shippingOverride) {
     const subtotal = items.reduce((a, i) => a + i.price * i.qty, 0);
+    if (DROP) {
+      // Dropship: harga = harga official store (+ markup), tanpa diskon/voucher agar tidak jual rugi.
+      // Ongkir mengikuti ongkir official store ke alamat pembeli → diisi admin setelah dicek.
+      const known = typeof shippingOverride === 'number';
+      const shipping = known ? shippingOverride : 0;
+      return { subtotal, bundleDiscount: 0, appliedBundles: [], voucher: null, voucherDiscount: 0, discount: 0, shippingFee: shipping, shippingSubsidy: 0, shipping, shippingPending: !known, total: subtotal + shipping, paymentFee: 0, eta: '2–5 hari (dari official store)' };
+    }
     const ids = new Set(items.map(i => i.id));
     const appliedBundles = D.bundles.filter(b => b.items.every(id => ids.has(id)));
     const bundleDiscount = appliedBundles.reduce((a, b) => a + Math.round(b.items.reduce((s, id) => s + (items.find(i => i.id === id).price), 0) * b.discount), 0);
@@ -74,12 +92,12 @@
     return { subtotal, bundleDiscount, appliedBundles: appliedBundles.map(b => b.name), voucher: voucherOk ? 'SKINSPACE10' : null, voucherDiscount, discount, shippingFee: zone.fee, shippingSubsidy, shipping, total, paymentFee, eta: zone.eta };
   }
 
-  function buildOrder({ items, customer, paymentMethod, createdAt, voucher }) {
-    const pr = pricing(items, customer.zone, paymentMethod, voucher);
+  function buildOrder({ items, customer, paymentMethod, createdAt, voucher, shipping, id: fixedId }) {
+    const pr = pricing(items, customer.zone, paymentMethod, voucher, shipping);
     const created = createdAt || Date.now();
     const d = new Date(created);
-    const id = 'SKS-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
-    return Object.assign({ id, createdAt: created, customer, items, paymentMethod }, pr,
+    const id = fixedId || 'SKS-' + String(d.getFullYear()).slice(2) + String(d.getMonth() + 1).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+    return Object.assign({ id, createdAt: created, customer, items, paymentMethod, channel: DROP ? 'whatsapp' : 'web' }, pr,
       { status: 'PENDING_PAYMENT', history: [{ status: 'PENDING_PAYMENT', at: created }], supplierId: 'sup-pgi', courier: null, resi: null });
   }
 
@@ -92,6 +110,7 @@
   }
   if (state.version === 1) { state.orders = state.orders.filter(o => !o.demo); state.version = 2; storage.set(KEY, state); }
   state.clicks = state.clicks || [];
+  state.admin = state.admin || { paymentInfo: '' };
   const save = () => { storage.set(KEY, state); window.dispatchEvent(new Event('skinspace:change')); };
 
   const Store = {
@@ -99,7 +118,8 @@
     product(id) { const p = D.products.find(x => x.id === id); return p ? Object.assign({}, p, state.productOverrides[id] || {}) : null; },
     products() { return D.products.map(p => this.product(p.id)).filter(p => p.active !== false); },
     allProducts() { return D.products.map(p => this.product(p.id)); },
-    stockOf(id) { return state.stock[id] ?? 0; },
+    // Dropship tidak menyimpan stok: ketersediaan mengikuti official store (dicek admin saat memesan).
+    stockOf(id) { return DROP ? 99 : (state.stock[id] ?? 0); },
     addToCart(id, qty = 1) {
       const p = this.product(id); if (!p || !p.purchasable) return false;
       const line = state.cart.find(l => l.id === id);
@@ -116,15 +136,21 @@
     placeOrder(customer, paymentMethod, voucher) {
       const items = this.cartLines().map(l => ({ id: l.id, name: l.p.name, price: l.p.price, cost: l.p.costAssumption, qty: l.qty }));
       if (!items.length) return null;
-      const o = buildOrder({ items, customer, paymentMethod, voucher });
+      const o = buildOrder({ items, customer, paymentMethod: DROP ? 'transfer' : paymentMethod, voucher });
+      if (DROP) o.note = customer.note || '';
       state.orders.unshift(o); state.cart = [];
-      Object.assign(state.profile, { name: customer.name, email: customer.email, phone: customer.phone, address: customer.address, city: customer.city, zone: customer.zone });
+      Object.assign(state.profile, { name: customer.name, email: customer.email || state.profile.email, phone: customer.phone, address: customer.address, city: customer.city, zone: customer.zone || state.profile.zone });
       save(); return o;
     },
     order(id) { return state.orders.find(o => o.id.toUpperCase() === String(id).trim().toUpperCase()); },
     /** Validasi pembayaran (di produksi: webhook payment gateway + verifikasi signature). */
     markPaid(id) {
       const o = this.order(id); if (!o || o.status !== 'PENDING_PAYMENT') return false;
+      if (DROP) {
+        if (o.shippingPending) return 'shipping';
+        o.status = 'PAID'; o.history.push({ status: 'PAID', at: Date.now(), note: 'Transfer diterima (dicek manual oleh admin)' });
+        save(); return true;
+      }
       for (const it of o.items) if (this.stockOf(it.id) < it.qty) { o.status = 'CANCELLED'; o.history.push({ status: 'CANCELLED', at: Date.now(), note: 'Stok tidak cukup — refund otomatis' }); save(); return 'stock'; }
       o.items.forEach(it => { state.stock[it.id] -= it.qty; });
       o.status = 'PAID'; o.history.push({ status: 'PAID', at: Date.now(), note: 'Pembayaran terverifikasi (simulasi)' });
@@ -135,9 +161,59 @@
       const o = this.order(id); if (!o) return;
       const i = CONFIG.statuses.indexOf(o.status); if (i < 1 || i >= CONFIG.statuses.length - 1) return;
       const next = CONFIG.statuses[i + 1];
-      if (next === 'SHIPPED') { o.courier = extra.courier || 'JNE REG'; o.resi = extra.resi || ('JP' + Math.floor(Math.random() * 1e10)); }
-      o.status = next; o.history.push({ status: next, at: Date.now(), note: extra.note || '' }); save();
+      if (DROP && next === 'FORWARDED') { const c = Math.round(+extra.supplierCost || 0); if (c <= 0) return 'cost'; o.supplierCost = c; if (extra.supplierRef) o.supplierRef = extra.supplierRef; }
+      if (DROP && next === 'SHIPPED') { if (!String(extra.resi || '').trim()) return 'resi'; o.courier = String(extra.courier || '').trim() || 'Kurir official store'; o.resi = String(extra.resi).trim(); }
+      else if (next === 'SHIPPED') { o.courier = extra.courier || 'JNE REG'; o.resi = extra.resi || ('JP' + Math.floor(Math.random() * 1e10)); }
+      o.status = next; o.history.push({ status: next, at: Date.now(), note: extra.note || '' }); save(); return true;
     },
+    /** Dropship: admin mengisi ongkir (sesuai ongkir official store ke alamat pembeli). */
+    setShipping(id, fee) {
+      const o = this.order(id); if (!o || o.status !== 'PENDING_PAYMENT') return false;
+      const f = Math.max(0, Math.round(+fee || 0));
+      Object.assign(o, pricing(o.items, o.customer.zone, o.paymentMethod, null, f)); save(); return true;
+    },
+    waNumber, rp,
+    /** Link WhatsApp (wa.me). Tanpa nomor → null. */
+    waLink(number, text) { const n = waNumber(number); return n.length >= 10 ? 'https://wa.me/' + n + '?text=' + encodeURIComponent(text) : null; },
+    /** Pesan pesanan yang dikirim pembeli ke WhatsApp toko (formatnya bisa diimpor kembali di Admin). */
+    orderMessage(o) {
+      const one = s => String(s || '-').replace(/\s*\n\s*/g, ', ').trim() || '-';
+      return [`Halo ${SHOP.shopName}, saya mau pesan:`, `Kode pesanan: ${o.id}`, '',
+        ...o.items.map((it, i) => `${i + 1}. ${it.name}\n   ${it.qty} x ${rp(it.price)} = ${rp(it.price * it.qty)}  [${it.id}]`), '',
+        `Subtotal: ${rp(o.subtotal)}`, `Ongkir: ${o.shippingPending ? 'menunggu konfirmasi admin' : rp(o.shipping)}`, '',
+        `Nama: ${one(o.customer.name)}`, `No. HP: ${one(o.customer.phone)}`, `Alamat: ${one(o.customer.address)}`, `Kota/Kecamatan: ${one(o.customer.city)}`, `Catatan: ${one(o.note)}`].join('\n');
+    },
+    /** Tagihan yang dikirim admin ke pembeli. Info pembayaran disimpan hanya di browser admin. */
+    billMessage(o) {
+      return [`Halo ${o.customer.name}, terima kasih sudah pesan di ${SHOP.shopName} 💛`, `Kode pesanan: ${o.id}`, '',
+        ...o.items.map(it => `• ${it.qty}x ${it.name} — ${rp(it.price * it.qty)}`),
+        `Ongkir: ${rp(o.shipping)}`, `*Total: ${rp(o.total)}*`, '',
+        state.admin.paymentInfo ? `Pembayaran ke:\n${state.admin.paymentInfo}` : 'Pembayaran ke: [isi rekening / e-wallet kamu di Admin → Pesanan]', '',
+        'Setelah transfer, mohon kirim bukti bayar di chat ini ya. Barang dikirim langsung dari official store brand, resi menyusul.'].join('\n');
+    },
+    shipMessage(o) {
+      return `Halo ${o.customer.name}, pesanan ${o.id} sudah dikirim 📦\nKurir: ${o.courier}\nNo. resi: ${o.resi}\n\nPaket dikirim langsung dari official store brand. Terima kasih sudah belanja di ${SHOP.shopName}!`;
+    },
+    /** Impor pesanan dari teks WhatsApp pembeli (format dari orderMessage). */
+    importOrder(text) {
+      const t = String(text || '');
+      const code = (t.match(/SKS-\d{4}-[A-Z0-9]{5}/i) || [])[0];
+      const items = []; const re = /(\d+)\s*x\s*Rp\s?([\d.,]+)\s*=\s*Rp\s?[\d.,]+\s*\[([a-z0-9-]+)\]/gi; let m;
+      while ((m = re.exec(t))) {
+        const p = this.product(m[3]); const qty = Math.max(1, parseInt(m[1], 10)); const msgPrice = parseInt(m[2].replace(/[.,]/g, ''), 10);
+        if (p && p.purchasable) items.push({ id: p.id, name: p.name, price: p.price, cost: p.costAssumption, qty, msgPrice });
+      }
+      if (!items.length) return { error: 'Tidak ada produk yang terbaca. Pastikan pesan disalin utuh dari WhatsApp (baris "1 x Rp… = Rp… [kode-produk]").' };
+      if (code && this.order(code)) return { error: `Pesanan ${code.toUpperCase()} sudah ada di daftar.`, order: this.order(code) };
+      const field = k => ((t.match(new RegExp('^\\s*' + k + '\\s*:\\s*(.+)$', 'im')) || [])[1] || '').trim().replace(/^-$/, '');
+      const customer = { name: field('Nama') || 'Pembeli WhatsApp', phone: field('No\\. ?HP'), email: '', address: field('Alamat'), city: field('Kota\\/Kecamatan'), zone: '' };
+      const o = buildOrder({ items: items.map(({ msgPrice, ...i }) => i), customer, paymentMethod: 'transfer', id: code ? code.toUpperCase() : undefined });
+      o.note = field('Catatan'); o.imported = true;
+      const diff = items.filter(i => i.msgPrice && i.msgPrice !== i.price);
+      if (diff.length) o.priceWarning = 'Harga di pesan berbeda dengan katalog untuk: ' + diff.map(i => i.name).join(', ') + ' (dipakai harga katalog).';
+      state.orders.unshift(o); save(); return { order: o };
+    },
+    setAdmin(patch) { Object.assign(state.admin, patch); save(); },
     cancel(id, note) { const o = this.order(id); if (!o) return; if (o.status !== 'PENDING_PAYMENT' && o.status !== 'CANCELLED') o.items.forEach(it => { state.stock[it.id] = (state.stock[it.id] || 0) + it.qty; }); o.status = 'CANCELLED'; o.history.push({ status: 'CANCELLED', at: Date.now(), note }); save(); },
     complain(id, note) { const o = this.order(id); if (!o) return; o.status = 'COMPLAINT'; o.history.push({ status: 'COMPLAINT', at: Date.now(), note }); save(); },
     /** Catat klik tombol Beli (mode affiliate). Data pesanan & komisi asli ada di dashboard program affiliate. */

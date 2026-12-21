@@ -1,6 +1,8 @@
 /* SKINSPACE MVP — router & halaman customer. */
 (function () {
   const D = window.SKINSPACE_DATA, AI = window.SkinAI, S = window.Store;
+  const DROP = S.CONFIG.mode === 'dropship', SHOP = S.CONFIG.shop;
+  const waOK = () => !!S.waLink(SHOP.whatsapp, 'x');
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
   const app = $('#app');
@@ -39,8 +41,13 @@
       <span class="tag">${p.bestSeller ? '<span class="pill best">★ Best Seller</span>' : p.purchasable ? (p.ingredientsVerified ? '<span class="pill ok">info terverifikasi</span>' : '') : '<span class="pill grey">cek harga di toko</span>'}</span></div>`;
   }
 
-  /** Tombol beli ke official store / link affiliate (pembelian sungguhan terjadi di sana). */
+  /** Tombol beli. Dropship: masuk keranjang SKINSPACE. Affiliate: ke official store (pembelian terjadi di sana). */
   function buyBtn(p, size = '') {
+    if (DROP) {
+      if (p.purchasable) return `<button class="btn ${size} primary" data-add="${p.id}">+ Keranjang</button>`;
+      const l = S.waLink(SHOP.whatsapp, `Halo ${SHOP.shopName}, saya mau tanya harga ${p.name}`);
+      return l ? `<a class="btn ${size} ghost" href="${esc(l)}" target="_blank" rel="noopener">Tanya harga via WA</a>` : '';
+    }
     return `<a class="btn ${size} primary" href="${esc(p.buyUrl)}" target="_blank" rel="noopener sponsored" data-buy="${p.id}">Beli di ${esc(p.buyStore)} ↗</a>`;
   }
 
@@ -76,9 +83,9 @@
     return `
     <section class="hero">
       <div>
-        <span class="pill">AI-powered · beli langsung di official store</span>
+        <span class="pill">${DROP ? 'AI-powered · produk asli, dikirim dari official store' : 'AI-powered · beli langsung di official store'}</span>
         <h1>Skincare yang pas buat kulitmu &amp; budgetmu — dalam satu space.</h1>
-        <p class="lead">Wardah, Emina, Kahf, LABORÉ, dan Crystallure di satu tempat. Jawab 8 pertanyaan singkat, AI kami susun rutinitas lengkap dari produk terverifikasi sesuai anggaranmu — lalu beli langsung di toko resmi.</p>
+        <p class="lead">Wardah, Emina, Kahf, LABORÉ, dan Crystallure di satu tempat. Jawab 8 pertanyaan singkat, AI kami susun rutinitas lengkap dari produk terverifikasi sesuai anggaranmu — ${DROP ? 'pesan lewat WhatsApp, paket dikirim langsung dari official store brand ke alamatmu.' : 'lalu beli langsung di toko resmi.'}</p>
         <div class="row"><a class="btn primary" href="#/quiz">✨ Mulai AI Skin Quiz</a><a class="btn ghost" href="#/catalog">Jelajahi katalog</a></div>
         <div class="row" style="margin-top:22px;gap:28px">
           <div><div class="stat">${S.products().length}</div><div class="small muted">produk dikurasi</div></div>
@@ -96,7 +103,7 @@
     <div class="grid g3">
       <div class="card"><h3>1 · Isi AI Skin Quiz</h3><p class="muted small">8 pertanyaan singkat soal jenis kulit, kebutuhan, dan budget.</p></div>
       <div class="card"><h3>2 · Dapat rutinitas personal</h3><p class="muted small">AI memilih produk yang cocok dan tidak melewati budget, lengkap dengan alasannya.</p></div>
-      <div class="card"><h3>3 · Klik Beli</h3><p class="muted small">Kamu diarahkan ke toko resmi. Pembayaran, pengiriman, dan retur ditangani toko tersebut — produk dijamin asli.</p></div>
+      ${DROP ? '<div class="card"><h3>3 · Pesan via WhatsApp</h3><p class="muted small">Checkout, pesananmu otomatis masuk ke WhatsApp admin. Setelah kamu bayar, produk dibelikan di official store brand dan dikirim langsung ke alamatmu.</p></div>' : '<div class="card"><h3>3 · Klik Beli</h3><p class="muted small">Kamu diarahkan ke toko resmi. Pembayaran, pengiriman, dan retur ditangani toko tersebut — produk dijamin asli.</p></div>'}
     </div>
 
     <h2>Belanja per kategori</h2>
@@ -109,7 +116,7 @@
     <p class="small muted">Produk berlabel "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026).</p>
     <div class="grid g4">${best.map(p => productCard(p)).join('')}</div>
 
-    <h2>Bundle hemat (diskon 10% otomatis)</h2>
+    <h2>${DROP ? 'Paket rekomendasi' : 'Bundle hemat (diskon 10% otomatis)'}</h2>
     <div class="grid g4">${D.bundles.map(bundleCard).join('')}</div>
 
     <h2>Kenapa SKINSPACE?</h2>
@@ -125,14 +132,14 @@
     const sum = items.reduce((a, p) => a + p.price, 0);
     return `<div class="card"><span class="pill">Bundle</span><h3 style="margin-top:8px">${esc(b.name)}</h3><div class="small muted">${esc(b.target)}</div>
       <ul class="small">${items.map(p => `<li>${esc(p.name)}</li>`).join('')}</ul>
-      <div><s class="muted small">${fmt(sum)}</s> <span class="price">${fmt(sum - Math.round(sum * b.discount))}</span></div>
-      <button class="btn sm primary" style="margin-top:8px" data-bundle="${b.id}">+ Tambah bundle</button></div>`;
+      <div>${DROP ? `<span class="price">${fmt(sum)}</span> <span class="price-note">${items.length} produk</span>` : `<s class="muted small">${fmt(sum)}</s> <span class="price">${fmt(sum - Math.round(sum * b.discount))}</span>`}</div>
+      <button class="btn sm primary" style="margin-top:8px" data-bundle="${b.id}">${DROP ? '+ Masukkan paket' : '+ Tambah bundle'}</button></div>`;
   }
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-bundle]'); if (!b) return;
     const bd = D.bundles.find(x => x.id === b.dataset.bundle);
     const res = bd.items.map(id => S.state.cart.find(l => l.id === id) ? true : S.addToCart(id));
-    toast(res.every(r => r === true) ? 'Bundle ditambahkan — diskon dihitung di keranjang' : 'Sebagian item stoknya habis');
+    toast(res.every(r => r === true) ? (DROP ? 'Paket masuk keranjang' : 'Bundle ditambahkan — diskon dihitung di keranjang') : 'Sebagian item stoknya habis');
   });
 
   pages.catalog = (params) => {
@@ -149,7 +156,7 @@
     if (f.sort === 'high') list.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
     if (f.sort === 'rel') list.sort((a, b) => (b.purchasable - a.purchasable));
     const sel = (name, opts, val, all) => `<div class="field"><label>${all}</label><select data-f="${name}"><option value="">Semua</option>${opts.map(([v, l]) => `<option value="${v}" ${v === val ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></div>`;
-    return `<h1>Katalog</h1><p class="muted">${list.length} produk · harga = referensi; harga final mengikuti toko tujuan saat klik Beli.</p>
+    return `<h1>Katalog</h1><p class="muted">${list.length} produk · ${DROP ? 'harga mengikuti official store brand; total & ongkir dikonfirmasi admin via WhatsApp.' : 'harga = referensi; harga final mengikuti toko tujuan saat klik Beli.'}</p>
     <div class="layout-side">
       <aside class="card" style="align-self:start">
         <div class="field"><label>Cari</label><input type="search" data-f="q" value="${esc(f.q)}" placeholder="niacinamide, sunscreen…"></div>
@@ -201,10 +208,13 @@
         <div style="margin:10px 0">${p.purchasable ? `<span class="price" style="font-size:26px">${fmt(p.price)}</span><div class="price-note">${p.priceOfficial ? '<span class="pill ok">harga resmi brand</span> ' : 'Harga referensi indikatif · '}${esc(p.priceSource)}</div>` : '<span class="pill grey">Harga belum terverifikasi — cek harga terbaru di toko</span>'}</div>
         ${p.bestSeller ? `<div class="notice info small">★ <b>Best Seller</b> — ${esc(p.bestSellerSource)}</div>` : ''}
         ${fit}
-        <div class="row" style="margin:14px 0 6px">${buyBtn(p)}${p.officialUrl ? `<a class="btn ghost" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">Halaman resmi Wardah ↗</a>` : ''}</div>
+        ${DROP ? `<div class="row" style="margin:14px 0 6px">${p.purchasable ? `<input type="number" id="qty" value="1" min="1" max="20" style="width:80px" aria-label="Jumlah"><button class="btn primary" id="addBtn">+ Keranjang</button><button class="btn" id="buyNow">Beli sekarang</button>` : buyBtn(p)}</div>
+        <div class="small muted">Dikirim langsung dari official store brand ke alamatmu (dropship). Pesanan dikonfirmasi lewat WhatsApp; bayar setelah admin mengirim total + ongkir.</div>
+        ${p.officialUrl ? `<div class="row" style="margin-top:10px"><a class="btn ghost sm" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">Halaman resmi Wardah ↗</a></div>` : ''}
+        <div class="row" style="margin:14px 0">` : `<div class="row" style="margin:14px 0 6px">${buyBtn(p)}${p.officialUrl ? `<a class="btn ghost" href="${esc(p.officialUrl)}" target="_blank" rel="noopener">Halaman resmi Wardah ↗</a>` : ''}</div>
         <div class="small muted">Pembelian terjadi di toko tujuan; pembayaran, pengiriman, dan retur ditangani toko tersebut.</div>
         <div class="row" style="margin:14px 0">
-          ${p.purchasable ? `<input type="number" id="qty" value="1" min="1" max="${stock}" style="width:80px"><button class="btn primary" id="addBtn" ${stock ? '' : 'disabled'}>+ Keranjang (simulasi)</button><span class="small ${stock <= S.CONFIG.lowStock ? 'muted' : 'muted'}">${stock ? (stock <= S.CONFIG.lowStock ? 'Sisa ' + stock + '!' : 'Stok tersedia') : 'Stok habis'}</span>` : ''}
+          ${p.purchasable ? `<input type="number" id="qty" value="1" min="1" max="${stock}" style="width:80px"><button class="btn primary" id="addBtn" ${stock ? '' : 'disabled'}>+ Keranjang (simulasi)</button><span class="small ${stock <= S.CONFIG.lowStock ? 'muted' : 'muted'}">${stock ? (stock <= S.CONFIG.lowStock ? 'Sisa ' + stock + '!' : 'Stok tersedia') : 'Stok habis'}</span>` : ''}`}
           <button class="btn ghost" data-compare="${p.id}">${S.state.compare.includes(p.id) ? '✓ Dibandingkan' : '⇄ Bandingkan'}</button>
           <a class="btn ghost" href="#/chat?q=${encodeURIComponent('Ceritakan ' + p.name)}">💬 Tanya AI</a>
         </div>
@@ -226,6 +236,7 @@
   function bindProduct(id) {
     const btn = $('#addBtn'); if (!btn) return;
     btn.addEventListener('click', () => { const r = S.addToCart(id, Math.max(1, +$('#qty').value || 1)); toast(r === true ? 'Ditambahkan ke keranjang' : 'Stok tidak mencukupi'); });
+    const bn = $('#buyNow'); if (bn) bn.addEventListener('click', () => { if (!S.state.cart.find(l => l.id === id)) S.addToCart(id, Math.max(1, Math.min(20, +$('#qty').value || 1))); go('#/checkout'); });
   }
 
   /* ---------- AI SKIN QUIZ ---------- */
@@ -369,6 +380,11 @@
 
   /* ---------- CART / CHECKOUT ---------- */
   function summaryHtml(pr) {
+    if (DROP && 'shippingPending' in pr) return `<table>
+      <tr><td>Subtotal produk</td><td style="text-align:right">${fmt(pr.subtotal)}</td></tr>
+      <tr><td>Ongkir</td><td style="text-align:right">${pr.shippingPending ? '<span class="small muted">dikonfirmasi admin</span>' : fmt(pr.shipping)}</td></tr>
+      <tr><th>${pr.shippingPending ? 'Total (belum ongkir)' : 'Total'}</th><th style="text-align:right;font-size:18px;color:var(--ink)">${fmt(pr.total)}</th></tr></table>
+      ${pr.shippingPending ? '<p class="small muted">Ongkir mengikuti tarif official store ke alamatmu. Admin mengirim total akhir lewat WhatsApp sebelum kamu bayar.</p>' : ''}`;
     return `<table>
       <tr><td>Subtotal</td><td style="text-align:right">${fmt(pr.subtotal)}</td></tr>
       ${pr.bundleDiscount ? `<tr><td>Diskon bundle <span class="small muted">(${esc(pr.appliedBundles.join(', '))})</span></td><td style="text-align:right">−${fmt(pr.bundleDiscount)}</td></tr>` : ''}
@@ -382,6 +398,12 @@
     const lines = S.cartLines();
     if (!lines.length) return `<h1>Keranjang</h1><div class="notice info">Keranjang masih kosong. <a href="#/quiz">Coba AI Skin Quiz</a> atau <a href="#/catalog">jelajahi katalog</a>.</div>`;
     const pr = S.pricing(lines.map(l => ({ id: l.id, price: l.p.price, qty: l.qty })), S.state.profile.zone, 'qris', '');
+    if (DROP) return `<h1>Keranjang</h1><div class="notice info small" style="margin-bottom:12px">Produk dikirim langsung dari official store brand ke alamatmu. Setelah checkout, pesanan otomatis terkirim ke WhatsApp admin untuk konfirmasi ongkir &amp; pembayaran.</div><div class="detail">
+      <div class="card"><table>${lines.map(l => `<tr><td><a href="#/product/${l.id}">${esc(l.p.name)}</a><div class="small muted">${fmt(l.p.price)} / pcs</div></td>
+        <td style="width:90px"><input type="number" min="1" max="20" value="${l.qty}" data-qty="${l.id}" aria-label="Jumlah"></td>
+        <td style="text-align:right">${fmt(l.p.price * l.qty)}<br><button class="btn sm ghost" data-rm="${l.id}">Hapus</button></td></tr>`).join('')}</table></div>
+      <div class="card" style="align-self:start"><h3>Ringkasan</h3>${summaryHtml(pr)}<a class="btn primary" href="#/checkout" style="width:100%;justify-content:center;margin-top:8px">Checkout</a></div></div>
+      <h2>Paket rekomendasi</h2><div class="grid g4">${D.bundles.map(bundleCard).join('')}</div>`;
     return `<h1>Keranjang</h1><div class="notice info small" style="margin-bottom:12px">Keranjang &amp; checkout di sini adalah <b>simulasi</b>. Untuk membeli sungguhan, klik <b>Beli</b> di tiap produk — pembayaran dan pengiriman dilakukan oleh toko resmi.</div><div class="detail">
       <div class="card"><table>${lines.map(l => `<tr><td><a href="#/product/${l.id}">${esc(l.p.name)}</a><div class="small muted">${fmt(l.p.price)} · stok ${S.stockOf(l.id)}</div></td>
         <td style="width:90px"><input type="number" min="1" max="${S.stockOf(l.id)}" value="${l.qty}" data-qty="${l.id}"></td>
@@ -390,13 +412,28 @@
       <h2>Lengkapi dengan bundle</h2><div class="grid g4">${D.bundles.map(bundleCard).join('')}</div>`;
   };
   function bindCart() {
-    $$('[data-qty]').forEach(i => i.addEventListener('change', () => { S.setQty(i.dataset.qty, +i.value); route(); }));
+    $$('[data-qty]').forEach(i => i.addEventListener('change', () => { S.setQty(i.dataset.qty, Math.min(DROP ? 20 : 1e9, +i.value || 1)); route(); }));
     $$('[data-rm]').forEach(b => b.addEventListener('click', () => { S.removeFromCart(b.dataset.rm); route(); }));
   }
 
   pages.checkout = () => {
     const lines = S.cartLines(); if (!lines.length) return `<h1>Checkout</h1><div class="notice info">Keranjang kosong.</div>`;
     const pf = S.state.profile;
+    if (DROP) return `<h1>Checkout</h1>
+      ${waOK() ? '' : '<div class="notice warn small" style="margin-bottom:12px">⚠️ Nomor WhatsApp toko belum diatur (isi <b>whatsapp</b> di <code>mvp/data/shop-config.js</code>). Pesanan tetap dibuat dan pesannya bisa disalin.</div>'}
+      <form id="coForm" class="detail">
+      <div class="card"><h3>Data pengiriman</h3>
+        <div class="grid g2"><div class="field"><label>Nama penerima</label><input type="text" name="name" required maxlength="60" value="${esc(pf.name)}"></div>
+        <div class="field"><label>No. HP / WhatsApp</label><input type="tel" name="phone" required pattern="[0-9+ ]{9,16}" value="${esc(pf.phone)}" placeholder="08…"></div></div>
+        <div class="field"><label>Alamat lengkap (jalan, no. rumah, RT/RW, patokan)</label><textarea name="address" required maxlength="300">${esc(pf.address)}</textarea></div>
+        <div class="field"><label>Kota &amp; kecamatan</label><input type="text" name="city" required maxlength="80" value="${esc(pf.city)}" placeholder="mis. Kec. Tebet, Jakarta Selatan"></div>
+        <div class="field"><label>Catatan (opsional)</label><input type="text" name="note" maxlength="140" placeholder="mis. titip ke satpam"></div>
+        <label class="small"><input type="checkbox" required> Saya paham produk dikirim langsung dari official store brand, dan saya membayar setelah admin mengirim total + ongkir lewat WhatsApp. Rekomendasi AI bukan saran medis.</label>
+      </div>
+      <div class="card" style="align-self:start"><h3>Pesanan (${lines.length} produk)</h3>
+        <ul class="small">${lines.map(l => `<li>${l.qty}× ${esc(l.p.name)}</li>`).join('')}</ul>${summaryHtml(S.pricing(lines.map(l => ({ id: l.id, price: l.p.price, qty: l.qty })), '', 'transfer', ''))}
+        <button class="btn primary" style="width:100%;justify-content:center;margin-top:8px">Kirim pesanan via WhatsApp</button>
+        <p class="small muted">WhatsApp terbuka dengan pesan pesanan yang sudah terisi — kamu tinggal tekan <b>Kirim</b>.</p></div></form>`;
     const zones = S.CONFIG.shippingZones, pms = S.CONFIG.paymentMethods;
     return `<h1>Checkout</h1><form id="coForm" class="detail">
       <div class="card"><h3>Data pengiriman</h3>
@@ -418,6 +455,17 @@
   };
   function bindCheckout() {
     const form = $('#coForm'); if (!form) return;
+    if (DROP) {
+      form.addEventListener('submit', e => {
+        e.preventDefault(); const fd = new FormData(form); const v = k => String(fd.get(k) || '').trim();
+        const o = S.placeOrder({ name: v('name'), phone: v('phone'), email: '', address: v('address'), city: v('city'), zone: '', note: v('note') }, 'transfer');
+        if (!o) return;
+        const link = S.waLink(SHOP.whatsapp, S.orderMessage(o));
+        if (link) { try { window.open(link, '_blank', 'noopener'); } catch (err) { /* popup diblokir: tombol ada di halaman berikut */ } }
+        go('#/order/' + o.id);
+      });
+      return;
+    }
     const upd = () => { const fd = new FormData(form); const lines = S.cartLines(); $('#coSum').innerHTML = summaryHtml(S.pricing(lines.map(l => ({ id: l.id, price: l.p.price, qty: l.qty })), fd.get('zone'), fd.get('pm'), fd.get('voucher'))); };
     form.addEventListener('input', upd); upd();
     form.addEventListener('submit', e => {
@@ -427,7 +475,28 @@
     });
   }
 
+  /* ---------- KONFIRMASI PESANAN (dropship) ---------- */
+  pages.order = (params, id) => {
+    const o = S.order(id); if (!o) return `<h1>Pesanan</h1><div class="notice">Pesanan <b>${esc(id)}</b> tidak ditemukan di perangkat ini.</div>`;
+    const msg = S.orderMessage(o); const link = S.waLink(SHOP.whatsapp, msg);
+    return `<div style="max-width:640px;margin:0 auto" class="card"><span class="pill ok">Pesanan dibuat</span>
+      <h1 style="font-size:28px;margin-top:8px">Satu langkah lagi: kirim ke WhatsApp</h1>
+      <p class="muted">Kode pesanan <b>${esc(o.id)}</b> · ${o.items.reduce((a, i) => a + i.qty, 0)} produk · ${fmt(o.subtotal)} ${o.shippingPending ? '+ ongkir' : ''}</p>
+      ${link ? `<p>WhatsApp sudah dibuka dengan pesan pesananmu — tekan <b>Kirim</b> di sana. Kalau belum terbuka, klik tombol ini:</p><a class="btn primary" id="waSend" href="${esc(link)}" target="_blank" rel="noopener">Kirim pesanan via WhatsApp</a>`
+        : '<div class="notice warn small">Nomor WhatsApp toko belum diatur, jadi pesan belum bisa dikirim otomatis. Salin pesan di bawah dan kirim ke admin SKINSPACE.</div>'}
+      <button class="btn ghost" id="copyMsg">Salin pesan</button>
+      <h3 style="margin-top:18px">Setelah itu</h3>
+      <ol class="small"><li>Admin cek ketersediaan &amp; ongkir ke alamatmu, lalu mengirim total tagihan lewat WhatsApp.</li><li>Kamu transfer sesuai tagihan &amp; kirim bukti bayar di chat.</li><li>Admin memesankan produkmu di official store brand dengan alamatmu.</li><li>Nomor resi dikirim lewat WhatsApp. Paket datang langsung dari official store.</li></ol>
+      <details style="margin-top:8px"><summary class="small"><b>Lihat isi pesan</b></summary><pre class="small" id="waMsg" style="white-space:pre-wrap;background:var(--bg);padding:10px;border-radius:10px">${esc(msg)}</pre></details>
+      <p class="small" style="margin-top:12px"><a href="#/track?id=${esc(o.id)}">Lacak pesanan</a> · <a href="#/catalog">Belanja lagi</a></p></div>`;
+  };
+  function bindOrder() {
+    const c = $('#copyMsg'); if (!c) return;
+    c.addEventListener('click', () => { const t = $('#waMsg').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Pesan disalin'), () => { $('details').open = true; toast('Salin manual dari kotak pesan'); }); });
+  }
+
   pages.pay = (params, id) => {
+    if (DROP) return pages.order(params, id);
     const o = S.order(id); if (!o) return '<p>Pesanan tidak ditemukan.</p>';
     if (o.status !== 'PENDING_PAYMENT') return `<h1>Pembayaran</h1><div class="notice info">Pesanan ${esc(o.id)} berstatus <b>${esc(S.CONFIG.statusLabel[o.status])}</b>. <a href="#/track?id=${o.id}">Lacak pesanan</a></div>`;
     const m = S.CONFIG.paymentMethods[o.paymentMethod];
@@ -439,6 +508,7 @@
       <p class="small muted" style="margin-top:10px">Di produksi, status berubah otomatis lewat webhook payment gateway (validasi signature + nominal), lalu pesanan diteruskan ke supplier.</p></div>`;
   };
   function bindPay(id) {
+    if (DROP) return bindOrder();
     const b = $('#paySim'); if (!b) return;
     b.addEventListener('click', () => { const r = S.markPaid(id); toast(r === true ? 'Pembayaran terverifikasi ✓' : r === 'stock' ? 'Stok habis — pesanan dibatalkan & refund' : 'Gagal'); go('#/track?id=' + id); });
   }
@@ -455,7 +525,7 @@
       body = `<div class="detail"><div class="card"><h3>${esc(o.id)}</h3><p class="small muted">${dateFmt(o.createdAt)} · ${esc(o.customer.name)}</p>
         ${['CANCELLED', 'COMPLAINT'].includes(o.status) ? `<div class="notice">${esc(S.CONFIG.statusLabel[o.status])}: ${esc((o.history[o.history.length - 1] || {}).note || '')}</div>` : ''}
         <ul class="timeline" style="margin-top:14px">${flow.map((st, i) => `<li class="${i < cur ? 'done' : i === cur ? 'current' : ''}"><b>${S.CONFIG.statusLabel[st]}</b>${at(st) ? `<div class="small muted">${dateFmt(at(st))}</div>` : ''}${st === 'SHIPPED' && o.resi ? `<div class="small">${esc(o.courier)} · resi <b>${esc(o.resi)}</b></div>` : ''}</li>`).join('')}</ul>
-        ${o.status === 'PENDING_PAYMENT' ? `<a class="btn primary" href="#/pay/${o.id}">Bayar sekarang</a>` : ''}
+        ${DROP ? `<p class="small muted">Status di halaman ini tersimpan di perangkat ini. Konfirmasi pembayaran &amp; nomor resi dikirim admin lewat WhatsApp.</p>${o.status === 'PENDING_PAYMENT' ? `<a class="btn primary" href="#/order/${o.id}">Kirim ulang ke WhatsApp</a>` : ''}` : o.status === 'PENDING_PAYMENT' ? `<a class="btn primary" href="#/pay/${o.id}">Bayar sekarang</a>` : ''}
         ${['DELIVERED', 'COMPLETED'].includes(o.status) ? `<details style="margin-top:12px"><summary class="small"><b>Ajukan komplain (maks. 2×24 jam)</b></summary><textarea id="cmpNote" placeholder="Jelaskan masalah & lampirkan link video unboxing"></textarea><button class="btn sm" id="cmpBtn" style="margin-top:6px">Kirim komplain</button></details>` : ''}
       </div><div class="card" style="align-self:start"><h3>Rincian</h3><ul class="small">${o.items.map(i => `<li>${i.qty}× ${esc(i.name)} — ${fmt(i.price * i.qty)}</li>`).join('')}</ul>${summaryHtml(o)}</div></div>`;
     }
@@ -509,11 +579,11 @@
     app.innerHTML = fn(params, arg);
     $$('#nav a').forEach(a => a.classList.toggle('active', a.dataset.r === name));
     $('#nav').classList.remove('open');
-    ({ catalog: bindCatalog, product: () => bindProduct(arg), quiz: bindQuiz, chat: () => bindChat(params), cart: bindCart, checkout: bindCheckout, pay: () => bindPay(arg), track: () => bindTrack(params), profile: bindProfile, admin: () => window.Admin && window.Admin.bind() }[name] || (() => {}))();
-    document.title = 'SKINSPACE — ' + ({ home: 'One-stop skincare ParagonCorp', catalog: 'Katalog', brands: 'Brand', quiz: 'AI Skin Quiz', chat: 'AI Assistant', cart: 'Keranjang', checkout: 'Checkout', track: 'Lacak Pesanan', profile: 'Profil', admin: 'Admin Dashboard' }[name] || 'Produk');
+    ({ catalog: bindCatalog, product: () => bindProduct(arg), quiz: bindQuiz, chat: () => bindChat(params), cart: bindCart, checkout: bindCheckout, pay: () => bindPay(arg), order: bindOrder, track: () => bindTrack(params), profile: bindProfile, admin: () => window.Admin && window.Admin.bind() }[name] || (() => {}))();
+    document.title = 'SKINSPACE — ' + ({ home: 'One-stop skincare ParagonCorp', catalog: 'Katalog', brands: 'Brand', quiz: 'AI Skin Quiz', chat: 'AI Assistant', cart: 'Keranjang', checkout: 'Checkout', order: 'Pesanan dibuat', track: 'Lacak Pesanan', profile: 'Profil', admin: 'Admin Dashboard' }[name] || 'Produk');
     if (!['quiz'].includes(name)) window.scrollTo(0, 0);
   }
-  window.SkinApp = { pages, route, productCard, esc, fmt, brandOf, catName, dateFmt, toast };
+  window.SkinApp = { pages, route, productCard, esc, fmt, brandOf, catName, dateFmt, toast, DROP };
   $('#menuToggle').addEventListener('click', () => $('#nav').classList.toggle('open'));
   window.addEventListener('hashchange', () => { if (/^#\//.test(location.hash) && location.hash !== current) { current = location.hash; route(); } });
   const start = d => { if (d && d.route) current = d.route; $('#cartCount').textContent = S.cartCount(); route(); };

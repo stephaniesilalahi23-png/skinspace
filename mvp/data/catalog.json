@@ -119,7 +119,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 25500,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-mp-fw50",
@@ -165,7 +165,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 17300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-amino-pha70",
@@ -299,7 +299,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 28100,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-pb-micellar100",
@@ -342,7 +342,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 23600,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-micellar-gw",
@@ -386,7 +386,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 18800,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-pb-foam-oc",
@@ -430,7 +430,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 16900,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-pb-jelly-foam",
@@ -515,7 +515,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 31900,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "khf-oac-fw50",
@@ -560,7 +560,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 21800,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "khf-triple-fw100",
@@ -646,7 +646,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 72000,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-renew-toner",
@@ -690,7 +690,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 74300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-skinbuddy50",
@@ -737,7 +737,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 15000,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-bs-toner50",
@@ -779,7 +779,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 25700,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-mp-toner50",
@@ -907,7 +907,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 62300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-3aha-pha100",
@@ -954,7 +954,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 75000,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "khf-scrub100",
@@ -1042,7 +1042,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 59400,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-acnederm-serum15",
@@ -1085,7 +1085,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 56300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-hydrarose-serum30",
@@ -1129,7 +1129,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 104300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-renew-retinol",
@@ -1252,7 +1252,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 156400,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "cry-booster30",
@@ -1338,7 +1338,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 89300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-mp-gel20",
@@ -1380,7 +1380,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 23600,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-bs-cream20",
@@ -1467,7 +1467,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 74300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-water-barrier30",
@@ -1550,7 +1550,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 52500,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "lbr-gb-nutrigel50",
@@ -1593,7 +1593,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 134300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "cry-hydragel50",
@@ -1681,7 +1681,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 46500,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-uv-active35",
@@ -1723,7 +1723,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 66800,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-uv-essential40",
@@ -1764,7 +1764,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 32100,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-uv-stick22",
@@ -1806,7 +1806,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 74900,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "wrd-uv-acnecalm40",
@@ -1888,7 +1888,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 27200,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "khf-acnecalm-ss40",
@@ -1929,7 +1929,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 51400,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "khf-matte-stick22",
@@ -1971,7 +1971,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 86300,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "lbr-bp-physical10",
@@ -2015,7 +2015,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 59200,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-lipmask-vp9",
@@ -2058,7 +2058,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 35600,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-hyalupeptide-02",
@@ -2105,7 +2105,7 @@
       "buyStore": "Shopee",
       "purchasable": true,
       "costAssumption": 49500,
-      "fulfillment": "stock"
+      "fulfillment": "dropship"
     },
     {
       "id": "emn-plumpypop-03",
@@ -2348,12 +2348,12 @@
     {
       "id": "sup-official-store",
       "name": "Official Store brand di marketplace (Shopee/Tokopedia/TikTok Shop)",
-      "type": "Affiliate / retail",
+      "type": "Dropship (beli eceran atas alamat pembeli)",
       "status": "Siap dipakai (fase 1)",
-      "dropship": "Tidak (model affiliate link)",
+      "dropship": "Ya — admin checkout di official store dengan alamat pembeli",
       "moq": "0",
       "leadTime": "1–4 hari (dikirim official store)",
-      "notes": "Produk 100% asli, SKINSPACE dapat komisi affiliate."
+      "notes": "Produk asli dari official store. Untung = harga jual − total bayar di official store. Tidak ada perjanjian resmi; harga & stok bisa berubah sewaktu-waktu."
     },
     {
       "id": "sup-local-reseller",

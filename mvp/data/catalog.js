@@ -12,7 +12,8 @@
  *    priceOfficial true       -> angka sudah dicocokkan ke harga di situs resmi brand (wardahbeauty.com, dicek 17 Des 2026).
  *  - bestSeller = label "Best Seller" dari situs resmi brand (bukan klaim SKINSPACE).
  *  - image = ilustrasi kemasan (bukan foto resmi); active = tampil di etalase website (30 produk).
- *  - buyUrl = link beli di official store/marketplace (mode affiliate). Atur link affiliate di data/affiliate-links.js.
+ *  - buyUrl = link produk di official store/marketplace. Mode affiliate: tombol "Beli"; mode dropship: dipakai admin
+ *    untuk membelikan pesanan. Atur link di data/affiliate-links.js, mode toko di data/shop-config.js.
  *  - skinTypes / concerns = tag SKINSPACE yang diturunkan dari nama & klaim produk (bukan klaim medis).
  *  - Snapshot riset: Desember 2026.
  */
@@ -280,6 +281,10 @@ window.SKINSPACE_DATA = (function () {
   const bestSellerSource = 'Label "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026)';
   // Link beli (mode affiliate): link affiliate milikmu dari data/affiliate-links.js; kosong = pencarian Shopee.
   const AFF = window.SKINSPACE_AFFILIATE || { storeName: 'Shopee', links: {} };
+  // Mode toko (data/shop-config.js). Dropship: harga jual = harga official store + markup (default 0).
+  const SHOP = window.SKINSPACE_SHOP || {};
+  const DROP = SHOP.mode !== 'affiliate';
+  const MARKUP = DROP ? Math.max(0, Math.round(+SHOP.markup || 0)) : 0;
 
   // Etalase website: 30 produk yang sudah punya harga, masing-masing dengan gambar ilustrasi kemasan
   // (buatan SKINSPACE, bukan foto resmi brand — sumber gambar: mvp/img/source/products.py).
@@ -305,9 +310,10 @@ window.SKINSPACE_DATA = (function () {
     p.buyUrl = aff || 'https://shopee.co.id/search?keyword=' + encodeURIComponent(p.name);
     p.buyStore = aff ? (AFF.storeName || 'Shopee') : 'Shopee';
     p.purchasable = p.priceStatus === 'indikatif' && typeof p.price === 'number';
+    if (p.purchasable && MARKUP) { p.priceReference = p.price; p.price += MARKUP; }
     // Harga beli (COGS) = ASUMSI simulasi: diskon distributor 25% dari harga referensi. WAJIB diganti dengan price list supplier.
     p.costAssumption = p.purchasable ? Math.round(p.price * 0.75 / 100) * 100 : null;
-    p.fulfillment = p.purchasable ? 'stock' : 'affiliate';
+    p.fulfillment = !p.purchasable ? 'affiliate' : DROP ? 'dropship' : 'stock';
   });
 
   // Bundle kurasi SKINSPACE (harga = jumlah harga referensi, diskon bundling 10% = keputusan bisnis SKINSPACE).
@@ -332,7 +338,7 @@ window.SKINSPACE_DATA = (function () {
   // Supplier master (status realistis per Des 2026 — lihat docs/04-supplier-dropshipping.md)
   const suppliers = [
     { id: 'sup-pgi', name: 'Jalur distribusi resmi ParagonCorp (PT Parama Global Inspira)', type: 'Distributor resmi (B2B)', status: 'Perlu kontak & aplikasi', dropship: 'Belum terverifikasi', moq: 'Perlu verifikasi', leadTime: 'Perlu verifikasi', notes: 'Entitas distribusi grup Paragon menurut pemberitaan; syarat kemitraan tidak dipublikasikan.' },
-    { id: 'sup-official-store', name: 'Official Store brand di marketplace (Shopee/Tokopedia/TikTok Shop)', type: 'Affiliate / retail', status: 'Siap dipakai (fase 1)', dropship: 'Tidak (model affiliate link)', moq: '0', leadTime: '1–4 hari (dikirim official store)', notes: 'Produk 100% asli, SKINSPACE dapat komisi affiliate.' },
+    { id: 'sup-official-store', name: 'Official Store brand di marketplace (Shopee/Tokopedia/TikTok Shop)', type: DROP ? 'Dropship (beli eceran atas alamat pembeli)' : 'Affiliate / retail', status: 'Siap dipakai (fase 1)', dropship: DROP ? 'Ya — admin checkout di official store dengan alamat pembeli' : 'Tidak (model affiliate link)', moq: '0', leadTime: '1–4 hari (dikirim official store)', notes: DROP ? 'Produk asli dari official store. Untung = harga jual − total bayar di official store. Tidak ada perjanjian resmi; harga & stok bisa berubah sewaktu-waktu.' : 'Produk 100% asli, SKINSPACE dapat komisi affiliate.' },
     { id: 'sup-local-reseller', name: 'Toko kosmetik / grosir lokal yang membeli dari distributor resmi', type: 'Supplier-fulfilled (perjanjian)', status: 'Kandidat — perlu survei', dropship: 'Negosiasi', moq: 'Negosiasi', leadTime: '1–2 hari', notes: 'Wajib minta bukti faktur pembelian dari distributor resmi.' }
   ];
 
