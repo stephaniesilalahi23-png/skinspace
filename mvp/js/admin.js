@@ -150,7 +150,7 @@
         <td class="small">${fmt(o.total)}${o.shippingPending ? '<br><span class="muted">+ ongkir?</span>' : ''}${o.supplierCost != null ? `<br><span class="muted">modal ${fmt(o.supplierCost)}</span><br><b style="color:${o.total - o.supplierCost >= 0 ? 'var(--ok)' : 'var(--danger, #c0392b)'}">untung ${fmt(o.total - o.supplierCost)}</b>` : ''}</td>
         <td>${pill(o.status)}${o.resi ? `<div class="small muted">${esc(o.courier || '')} ${esc(o.resi)}</div>` : ''}</td>
         <td>${act(o)}${['PENDING_PAYMENT', 'PAID', 'FORWARDED', 'COMPLAINT'].includes(o.status) ? ` <button class="btn sm ghost" data-cancel="${o.id}" style="margin-top:6px">${o.status === 'COMPLAINT' || o.status === 'PAID' || o.status === 'FORWARDED' ? 'Batalkan & refund' : 'Batalkan'}</button>` : ''}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Belum ada pesanan. Pesanan dari website masuk ke ${esc(CH)} toko — tempel pesannya di kotak impor di atas.</td></tr>'}</table></div>
-      <p class="small muted">Alur dropship: pesan WA masuk → impor → isi ongkir → kirim tagihan → pembayaran diterima → beli di ${esc(SHOP.sourceStore)} (official store) dengan <b>alamat pembeli</b>, catat total bayar → input resi → kirim resi ke pembeli → diterima → selesai.</p>`;
+      <p class="small muted">Alur dropship: pesan pesanan masuk di ${esc(CH)} → impor → isi ongkir → kirim tagihan → pembayaran diterima → beli di ${esc(SHOP.sourceStore)} (official store) dengan <b>alamat pembeli</b>, catat total bayar → input resi → kirim resi ke pembeli → diterima → selesai.</p>`;
   }
 
   A.pages.admin = () => `<div class="row between"><h1>Admin Dashboard</h1><span class="pill grey">MVP · tanpa login</span></div>
