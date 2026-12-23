@@ -93,7 +93,7 @@
     <section class="hero">
       <div>
         <span class="pill">${DROP ? 'AI-powered · produk asli, dikirim dari official store' : 'AI-powered · beli langsung di official store'}</span>
-        <h1>Skincare yang pas buat kulitmu &amp; budgetmu — dalam satu space.</h1>
+        <h1>Skincare yang pas buat <span class="grad-text">kulitmu &amp; budgetmu</span> — dalam satu space.</h1>
         <p class="lead">Wardah, Emina, Kahf, LABORÉ, dan Crystallure di satu tempat. Jawab 8 pertanyaan singkat, AI kami susun rutinitas lengkap dari produk terverifikasi sesuai anggaranmu — ${DROP ? 'pesan lewat ' + CH + ', paket dikirim langsung dari official store brand ke alamatmu.' : 'lalu beli langsung di toko resmi.'}</p>
         <div class="row"><a class="btn primary" href="#/quiz">✨ Mulai AI Skin Quiz</a><a class="btn ghost" href="#/catalog">Jelajahi katalog</a></div>
         <div class="row" style="margin-top:22px;gap:28px">
