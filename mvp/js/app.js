@@ -88,6 +88,7 @@
   pages.home = () => {
     const best = S.products().filter(p => p.bestSeller);
     const active = D.brands.filter(b => b.status === 'aktif');
+    const heroPicks = ['wrd-uv-essential40', 'emn-sunbattle60', 'khf-oac-fw100'].map(id => S.product(id)).filter(p => p && p.image && p.active !== false);
     return `
     <section class="hero">
       <div>
@@ -101,11 +102,16 @@
           <div><div class="stat">&lt;2 mnt</div><div class="small muted">rutinitas personal</div></div>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="bubble" style="left:18px;top:22px">“Kulit kombinasi, sering jerawatan, budget 150rb…”</div>
-        <div class="bubble" style="right:18px;bottom:22px">✨ 4 produk · total Rp142.500 · sesuai budget</div>
+      <div class="hero-art">
+        <div class="bubble" style="left:18px;top:18px" aria-hidden="true">“Kulit kombinasi, sering jerawatan, budget 150rb…”</div>
+        <div class="hero-prods">${heroPicks.map((p, i) => `<a href="#/product/${p.id}" style="--r:${[-4, 2, -1][i]}deg;${i === 1 ? 'margin-top:-26px' : ''}"><img src="${esc(p.image)}" alt="${esc(p.name)} (ilustrasi kemasan)" width="800" height="800"><span>${esc(p.name)}</span><b>${fmt(p.price)}</b></a>`).join('')}</div>
+        <div class="bubble" style="right:18px;bottom:18px" aria-hidden="true">✨ 4 produk · total Rp142.500 · sesuai budget</div>
       </div>
     </section>
+
+    <h2>★ Best Seller</h2>
+    <p class="small muted">Produk berlabel "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026).</p>
+    <div class="grid g4">${best.map(p => productCard(p)).join('')}</div>
 
     <h2>Cara kerja</h2>
     <div class="grid g3">
@@ -119,10 +125,6 @@
 
     <h2>Brand di SKINSPACE</h2>
     <div class="grid g4">${active.map(b => `<a class="card" href="#/brand/${b.id}" style="text-decoration:none;border-top:4px solid ${b.color}"><h3>${esc(b.name)}</h3><div class="small muted">${esc(b.tagline)}</div></a>`).join('')}</div>
-
-    <h2>★ Best Seller</h2>
-    <p class="small muted">Produk berlabel "Best Seller" di situs resmi wardahbeauty.com (dicek 17 Des 2026).</p>
-    <div class="grid g4">${best.map(p => productCard(p)).join('')}</div>
 
     <h2>${DROP ? 'Paket rekomendasi' : 'Bundle hemat (diskon 10% otomatis)'}</h2>
     <div class="grid g4">${D.bundles.map(bundleCard).join('')}</div>
@@ -139,6 +141,7 @@
     const items = b.items.map(id => S.product(id));
     const sum = items.reduce((a, p) => a + p.price, 0);
     return `<div class="card"><span class="pill">Bundle</span><h3 style="margin-top:8px">${esc(b.name)}</h3><div class="small muted">${esc(b.target)}</div>
+      <div class="bundle-thumbs">${items.map(p => p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy" width="800" height="800">` : '').join('')}</div>
       <ul class="small">${items.map(p => `<li>${esc(p.name)}</li>`).join('')}</ul>
       <div>${DROP ? `<span class="price">${fmt(sum)}</span> <span class="price-note">${items.length} produk</span>` : `<s class="muted small">${fmt(sum)}</s> <span class="price">${fmt(sum - Math.round(sum * b.discount))}</span>`}</div>
       <button class="btn sm primary" style="margin-top:8px" data-bundle="${b.id}">${DROP ? '+ Masukkan paket' : '+ Tambah bundle'}</button></div>`;
